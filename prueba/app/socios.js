@@ -47,7 +47,7 @@ X.sigue=async()=>{const v0=X.yo;try{const y=await N.rpc('mi_cuenta');if(!y)throw
  if(y.rol=='socio'&&!y.programa){if(!y.ficha?.enviada||!y.ficha.permiso)return cuestionario();if(v0&&window.KB.raiz()?.dataset.v=='espera')toast('Todavía no está. Te avisamos acá apenas se apruebe.');return pinta('espera')}
  if(y.estado!='activo')return pinta('espera');
  try{await N.abre()}catch{return pinta('sinred')}window.KB.quita();entrar()};
-async function entrar(){if(cargada)return;cargada=1;$('#sp')?.classList.remove('off');try{await carga(['escena','demo',...(window.KP?[]:['datos','motor','planificador']),'app','nutricion'])}catch{cargada=0;pinta('sinred')}}
+async function entrar(){if(cargada)return;cargada=1;$('#sp')?.classList.remove('off');try{await carga(['escena','demo',...(window.KP?[]:['datos','motor','planificador']),'alarmas','app','nutricion'])}catch{cargada=0;pinta('sinred')}}
 /* ---------- lo que muestra la app ---------- */
 const cuota=()=>{const y=X.yo;if(!y?.vence)return null;const d=dif(y.hoy,y.vence);return d<0?{m:1,t:'Tu cuota venció el '+f0(y.vence,{day:'numeric',month:'long'})}:d<=5?{t:d?`Tu cuota vence en ${d} ${d==1?'día':'días'}`:'Tu cuota vence hoy'}:null};
 const msjs=corto=>{const L=(X.yo.mensajes||[]).slice(corto?-2:-12);return L.length?`<div class="kms">${L.map(m=>`<div class="${m.equipo?'':'yo'}"><p>${h(m.texto)}</p><span class="s">${m.equipo?h(m.autor.split(' ')[0])+', ':''}${f0(m.creado,{day:'numeric',month:'short'})}</span></div>`).join('')}</div>`:''};

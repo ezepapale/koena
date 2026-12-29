@@ -1,7 +1,7 @@
 /* Motor: fechas, plan, tiempos, generador, progresión y metas. Sin pantalla. */
 const p2=n=>String(n).padStart(2,'0'),iso=(d=new Date)=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dt=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c,12)},shift=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},monday=s=>shift(s,-((dt(s).getDay()+6)%7)),dif=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(n)?n:0},cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0),fmt=(v,d=0)=>(+v||0).toLocaleString('es-AR',{maximumFractionDigits:d}),mmss=s=>{s=Math.max(0,s);return(s/60|0)+':'+p2(Math.floor(s%60))};
-const DOW=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],KIND={funcional:'Funcional',fuerza:'Fuerza',hibrido:'Fuerza + funcional',tenis:'Tenis',deporte:'Fuerza para tu deporte',pilates:'Pilates',cancha:'Deporte',descanso:'Descanso'};
+const DOW=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],KIND={funcional:'Funcional',fuerza:'Fuerza',hibrido:'Fuerza + funcional',tenis:'Tenis',deporte:'Fuerza para tu deporte',pilates:'Pilates',movilidad:'Movilidad',cancha:'Deporte',descanso:'Descanso'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const nomb=i=>i.n||E[i.e]?.n||'Ejercicio',ex=i=>E[i.e]||{id:'',n:nomb(i),p:'',g:'',d:'',c:0,i:0,t:''};
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0},rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -71,7 +71,7 @@ function sug(D,id,it){const o=D.perfil.sug?.[id];if(o)return{kg:+o,por:'Ajustado
  if(!it?.hi||!F)return{kg:top,por:'La última vez: '+fmt(top,1)+' kg'};
  const min=Math.min(...hv.map(s=>s.r));if(hv.length>=Math.min(2,it.s)&&min>=it.hi&&(l.rpe||7)<=9)return{kg:top?top+(big?5:2.5):0,por:top?'Completaste todo la última vez: subí '+(big?5:2.5)+' kg':'La última vez completaste todo',up:1};
  if(min<it.lo-1&&top)return{kg:Math.max(0,Math.round(top*.95/2.5)*2.5),por:'Bajá un poco y recuperá la técnica'};return{kg:top,por:'Repetí '+fmt(top,1)+' kg y buscá '+it.hi+' repeticiones',}}
-const MET={deporte:6,pilates:3.5,cancha:7,voley:5,hockey:8,basquet:7,running:9,ciclismo:7.5,boxeo:8,yoga:3,funcional:7,fuerza:5,hibrido:6,tenis:7,caminata:3.5,correr:9,futbol:7,bici:7,natacion:7,padel:6,otro:5};
+const MET={movilidad:3,deporte:6,pilates:3.5,cancha:7,voley:5,hockey:8,basquet:7,running:9,ciclismo:7.5,boxeo:8,yoga:3,funcional:7,fuerza:5,hibrido:6,tenis:7,caminata:3.5,correr:9,futbol:7,bici:7,natacion:7,padel:6,otro:5};
 /* actividades sueltas que se anotan al terminar: nombre y minutos sugeridos */
 const ACT={caminata:['Caminata',45],correr:['Correr',30],futbol:['Fútbol',60],bici:['Bicicleta',45],natacion:['Natación',40],padel:['Pádel',60],voley:['Vóley',90],hockey:['Hockey',70],basquet:['Básquet',60],pilates:['Pilates',50],yoga:['Yoga',60],boxeo:['Boxeo',60],otro:['Otra actividad',45]};
 const peso=D=>(typeof window!='undefined'&&window.RZ?.listo?.()&&RZ.kg())||+D.perfil.kg||80; // el peso se registra en el módulo de nutrición

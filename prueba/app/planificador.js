@@ -67,22 +67,27 @@ const arma=(f,seed)=>{const ok=permitidos(f),R=rng(hash(seed)),us={},sv=suave(f)
   b.push(calma());return cie({id:'pd-'+d+'-'+v,t:S.n+{fue:': fuerza y prevención',pot:': velocidad y potencia',prev:': prevención de lesiones'}[v],b:b.filter(x=>x.i.length)},min,'deporte')};
  const pilS=(min)=>{const hoy=new Set,ids=pick(rota([...PIL.base.split(','),'patada','deadbug']),min>=50?8:6,hoy);if(ids.length<3)return null;return cie({id:'pp-'+hash(seed+us.hundred).toString(36),t:'Pilates: centro y postura',b:[calor(pick(PIL.cal.split(','),3,new Set)),{l:'Pilates',f:'int',w:40,d:20,n:2,nota:'Lento y con la respiración. Si algo molesta, achicá el movimiento.',i:ids.map(e=>({e,r:''}))},calma()].filter(x=>x.i.length)},min,'pilates')};
  const canS=(d,min)=>{const S=DEP[d];return{id:'can-'+d,k:'cancha',dep:d,src:'Tu deporte',t:S.n,b:[{l:'Calor',f:'int',w:40,d:10,n:1,app:1,i:S.cal.split(',').filter(x=>ok.has(x)).concat(MOVS).slice(0,5).map(e=>({e,r:''}))},{l:'Cancha',f:'tenis',n:S.n,min,i:[{e:S.e,r:''}]},calma()]}};
- return{ok,sv,nov,fuerzaS,funcS,depS,pilS,canS}};
+  const movS=min=>{const L=rota([...new Set([...MOVS,'ninio','psoas','estira','saludo','deadbug','birddog','puentepil'])].filter(x=>ok.has(x)));if(L.length<4)return null;return cie({id:'pm-'+hash(seed+min).toString(36),t:'Movilidad y bajo impacto',b:[calor(L.slice(0,4)),{l:'Movilidad',f:'int',w:40,d:15,n:2,nota:'Sin apuro. Buscá amplitud, no cansancio.',i:L.slice(2,8).map(e=>({e,r:''}))},calma()]},min,'movilidad')};
+ return{ok,sv,nov,fuerzaS,funcS,depS,pilS,canS,movS}};
+/* tipos de entrenamiento que puede indicar el profesional */
+const MODS={gym:'Gimnasio tradicional',func:'Funcional general',...Object.fromEntries(Object.entries(DEP).map(([k,d])=>['dep:'+k,d.n])),pil:'Pilates',mov:'Movilidad y bajo impacto'};
 /* reparte la semana según objetivo, nivel, días y deporte */
-function entreno(f,seed='k'){const M=arma(f,seed),dep=(f.deps||[]).filter(d=>DEP[d.d]),pil=(f.deps||[]).some(d=>d.d=='pilates'),cancha={};for(const d of dep)for(const w of d.dias||[])cancha[w]=d;
+function entreno(f,seed='k',cfg={}){f={...f,dias:cfg.dias||f.dias,min:cfg.min||f.min};const M=arma(f,seed),dep=(f.deps||[]).filter(d=>DEP[d.d]),pil=(f.deps||[]).some(d=>d.d=='pilates'),cancha={};for(const d of dep)for(const w of d.dias||[])cancha[w]=d;
  const min=cl(num(f.min)||60,30,90),max=M.nov?4:M.sv?4:6,ord=(f.dias||[]).slice().sort((a,b)=>(a+6)%7-(b+6)%7),lib=ord.filter(w=>!cancha[w]);let usar=lib.slice();
- while(usar.length>max){let k=usar.findIndex((w,i)=>i&&usar[i-1]==w-1);usar.splice(k<0?usar.length-1:k,1)}
+ while(!cfg.dias&&usar.length>max){let k=usar.findIndex((w,i)=>i&&usar[i-1]==w-1);usar.splice(k<0?usar.length-1:k,1)}
  const n=usar.length,D={},T=[],p1=dep[0]?.d,p2=dep[1]?.d,full=['Cuerpo completo A','Cuerpo completo B','Cuerpo completo C'],FB=[['sq','pu','pl','hi','ph'],['hi','ph','pl','lu','pu'],['lu','pu','pl','hi','br']],UP=['pu','pl','ph','pl','br'],LO=['sq','hi','lu','hi','co'];
  const F=i=>()=>M.fuerzaS(full[i%3],FB[i%3],min),U=i=>()=>M.fuerzaS('Tren superior '+(i?'B':'A'),UP,min),Lw=i=>()=>M.fuerzaS('Tren inferior '+(i?'B':'A'),LO,min),G=()=>()=>M.funcS('Funcional de cuerpo completo',min),DP=(d,v)=>()=>M.depS(d,v,min)||M.funcS('Funcional de cuerpo completo',min),PI=()=>()=>M.pilS(Math.min(min,60))||M.funcS('Funcional suave',min);
  if(f.obj=='deporte'&&p1)T.push(DP(p1,'fue'),DP(p1,'pot'),p2?DP(p2,'fue'):DP(p1,'fue'),p2?DP(p2,'pot'):F(1),F(0),G());
  else if(f.obj=='musculo'||f.obj=='fuerza')T.push(...(n<=3?[F(0),F(1),F(2)]:n==4?[U(0),Lw(0),U(1),Lw(1)]:[U(0),Lw(0),F(2),U(1),Lw(1),G()]));
  else if(f.obj=='bajar')T.push(F(0),G(),F(1),G(),F(2),G());else T.push(F(0),M.sv?PI():G(),F(1),G(),F(2),PI());
  if(pil&&n>1)T[Math.min(n-1,1)]=PI();if(p1&&f.obj!='deporte'&&n>=3)T[2]=DP(p1,'fue');
+ /* si el profesional eligió los tipos, la semana los va alternando */
+ if(cfg.mod?.length){const L=usar.map((_,i)=>cfg.mod[i%cfg.mod.length]),ng=L.filter(m=>m=='gym').length,c={};T.length=0;for(const m of L){const i=c[m]=(c[m]??-1)+1;T.push(m=='gym'?(ng==4?[U(0),Lw(0),U(1),Lw(1)][i]:ng>4?[U(0),Lw(0),F(2),U(1),Lw(1),F(0)][i%6]:F(i)):m=='func'?G():m=='pil'?PI():m=='mov'?()=>M.movS(Math.min(min,45))||M.funcS('Funcional suave',min):DP(m.slice(4),i%2?'pot':'fue'))}}
  for(const w in cancha)D[w]={r:M.canS(cancha[w].d,cl(num(cancha[w].min)||60,30,150))};
- usar.forEach((w,i)=>D[w]={r:T[i%T.length]()});for(const w in D){const r=D[w].r;D[w]={k:r.k,t:r.t,min:total(r),r}}
+ usar.forEach((w,i)=>D[w]={r:T[i%T.length]()});const mod=cfg.mod?.length?cfg.mod:[...new Set(usar.map(w=>{const r=D[w].r;return{fuerza:'gym',pilates:'pil',movilidad:'mov'}[r.k]||(r.k=='deporte'?'dep:'+r.id.split('-')[1]:'func')}))];for(const w in D){const r=D[w].r;D[w]={k:r.k,t:r.t,min:total(r),r}}
  const nota=[];const z=zonas(f);if(z.length)nota.push('Sin ejercicios que carguen '+z.map(x=>ZON[x].toLowerCase()).join(', ')+'.');if(M.sv)nota.push('Arranca con cargas suaves y sin saltos.');else if(M.nov)nota.push('Arranca con ejercicios guiados y simples para aprender la técnica.');
  nota.push('Cuatro semanas: tres subiendo de a poco y la cuarta de descarga.');if(ord.length>Object.keys(D).length)nota.push('Le quedan días libres a propósito: descansar también suma.');
- return{v:1,obj:f.obj,semanas:4,dias:D,nota:nota.join(' '),ok:[...M.ok]}}
+ return{v:1,obj:f.obj,cfg:{mod,dias:usar,min},semanas:4,dias:D,nota:nota.join(' '),ok:[...M.ok]}}
 /* ---------- nutrición ---------- */
 const manual=f=>edad(f)<18||['emb','ren','tca'].some(k=>con(f,k));
 function nutri(f,ent){const kg=num(f.kg),cm=num(f.cm),e=edad(f),b=imc(f),act={sentado:1.35,mixto:1.45,pie:1.55,fisico:1.7}[f.trab]||1.4,bmr=10*kg+6.25*cm-5*e+(f.sexo=='m'?5:-161),r10=v=>Math.round(v/10)*10,r5=v=>Math.round(v/5)*5;
@@ -95,7 +100,7 @@ function nutri(f,ent){const kg=num(f.kg),cm=num(f.cm),e=edad(f),b=imc(f),act={se
  return{v:1,manual:manual(f),goal:g,ent:mac(base+kc,1),des:mac(base,0),agua,pautas:pau,res,diet:f.diet||'omni',evitar:lista(f.evita),comidas:num(f.comidas)||4,menu:{}}}
 const lista=t=>String(t||'').split(/[,;\n]| y /).map(x=>x.trim().toLowerCase()).filter(x=>x.length>2).slice(0,20);
 /* perfil para el módulo de nutrición */
-const perfilN=(f,n,ent)=>{const wk=[0,1,2,3,4,5,6].map(w=>{const d=ent?.dias?.[w];if(!d||!d.r.b.length)return null;return{s:d.k=='cancha'?DEP[d.r.dep]?.s||'equipo':d.k=='fuerza'?'fuerza':d.k=='pilates'?'yoga':'hiit',m:Math.min(180,Math.max(20,d.min)),t:f.hora||'18:00',i:2}});
+const perfilN=(f,n,ent)=>{const wk=[0,1,2,3,4,5,6].map(w=>{const d=ent?.dias?.[w];if(!d||!d.r.b.length)return null;return{s:d.k=='cancha'?DEP[d.r.dep]?.s||'equipo':d.k=='fuerza'?'fuerza':['pilates','movilidad'].includes(d.k)?'yoga':'hiit',m:Math.min(180,Math.max(20,d.min)),t:f.hora||'18:00',i:2}});
  return{sex:f.sexo,age:String(edad(f)),cm:String(f.cm),kg:String(f.kg),bf:'',goal:n.goal,act:String({sentado:1.35,mixto:1.5,pie:1.5,fisico:1.65}[f.trab]||1.35),wk,wake:f.despierta||'07:00',bed:f.duerme||'23:30',diet:n.diet,res:n.res,free:f.evita||'',flags:(f.cond||[]).filter(x=>['diab','hta','card','ren','emb','tca'].includes(x)),adj:0,tm:{alm:f.almuerza||'13:00',mer:'17:00',cen:f.cena||'21:00'},meta:String(f.meta||f.kg),nm:'',pro:{ent:n.ent,des:n.des,agua:n.agua},ev:n.evitar||[],menu:n.menu||{},pautas:n.pautas||[]}};
 /* faltantes o datos fuera de rango del cuestionario, por paso */
 function falta(f,p){const E1=(a,b,v)=>num(v)>=a&&num(v)<=b;
@@ -105,5 +110,5 @@ function falta(f,p){const E1=(a,b,v)=>num(v)>=a&&num(v)<=b;
  if(p==3){if(!f.parqOk&&!(f.parq||[]).length)return'Marcá lo que te pase o "Ninguna de estas".';if(!f.condOk&&!(f.cond||[]).length)return'Marcá tus condiciones o "Ninguna".';if(!f.zonOk&&!(f.zonas||[]).length)return'Marcá la zona o "Ninguna molestia".';if((f.zonas||[]).length&&!f.dolor)return'Decinos cuánto duele hoy.';if(!f.apto)return'Contanos si tenés apto médico.'}
  if(p==4){if(!f.diet)return'Elegí cómo comés.';if(!f.aleOk&&!(f.ale||[]).length&&!(f.alergiaTxt||'').trim())return'Marcá tus alergias o "Ninguna".'}
  if(p==5){if(!f.ver)return'Falta confirmar que los datos son verdaderos.';if(!f.sal)return'Falta aceptar que el equipo vea tus datos de salud.';if(!f.resp)return'Falta aceptar las condiciones.';if((f.firma||'').trim().length<4)return'Escribí tu nombre y apellido como firma.'}return''}
-return{OBJ,NIV,TRA,ZON,CON,PQ,ALE,DIE,edad,imc,alertas,permitidos,entreno,nutri,perfilN,manual,suave,falta,lista,arma,zonas}})();
+return{MODS,OBJ,NIV,TRA,ZON,CON,PQ,ALE,DIE,edad,imc,alertas,permitidos,entreno,nutri,perfilN,manual,suave,falta,lista,arma,zonas}})();
 if(typeof window!='undefined')window.KP=KP;

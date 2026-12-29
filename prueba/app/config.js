@@ -1,1 +1,1 @@
-window.KN_CFG={url:'https://prueba.invalid',key:'prueba',v:'10'};
+window.KN_CFG={url:'https://prueba.invalid',key:'prueba',v:'11'};

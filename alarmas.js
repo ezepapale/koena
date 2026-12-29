@@ -1,15 +1,15 @@
 /* Avisos del cronómetro: chicharras, cuenta final con voz y anuncios. Todo se agenda en el reloj de audio,
-   así cae en el segundo justo aunque la pantalla se trabe. Voz: Daniela, OpenSLR 61, CC BY-SA 4.0. */
+   así cae en el segundo justo aunque la pantalla se trabe. Voces, femenina y masculina: corpus Sharvard en español, CC BY 3.0. */
 const AV=(()=>{
-let cur=0,ac,out,VI=null,VB=null,trae=null,vivos=[],clave=null,L=[],n=0,mudoEl=null,buf={};
-const P=()=>window.PZ?.D?.perfil||{},snd=()=>P().snd!==false,voz=()=>snd()&&P().vt!==false,tope=()=>P().cta??10,esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+let cur=0,ac,out,VI=null,VB=null,trae=null,vivos=[],clave=null,L=[],n=0,mudoEl=null,buf={},cual=null,pr=0;
+const P=()=>window.PZ?.D?.perfil||{},snd=()=>P().snd!==false,voz=()=>snd()&&P().vt!==false,tope=()=>P().cta??10,vz=()=>P().vz=='h'?'h':'f',esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 /* con el iPhone en silencio el navegador calla los avisos, salvo que la sesión sea de reproducción */
 function abre(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext);const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=8;c.connect(ac.destination);out=c}ac.resume();
  const fuerte=P().sil!==false&&snd()&&window.PZ?.run;if(navigator.audioSession)navigator.audioSession.type=fuerte?'playback':'auto';else if(esIOS&&fuerte){if(!mudoEl){const w=new Uint8Array(844);const v=new DataView(w.buffer),s=(o,t)=>[...t].forEach((c,i)=>w[o+i]=c.charCodeAt(0));s(0,'RIFF');v.setUint32(4,836,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);s(36,'data');v.setUint32(40,800,true);w.fill(128,44);mudoEl=new Audio(URL.createObjectURL(new Blob([w],{type:'audio/wav'})));mudoEl.loop=true}mudoEl.play().catch(()=>{})}}catch{}return ac}
-const cierra=()=>{para();clave=null;try{mudoEl?.pause();if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}};
+const cierra=()=>{pr++;para();clave=null;try{mudoEl?.pause();if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}};
 const base=['n1','n2','n3','n4','n5','n6','n7','n8','n9','n10','prep','arranca','desc','sigue','mitad','ultimo','ultv','min1','seg30','fin','tope','listo','bloque','serie','ronda','vamos','prueba'];
-async function carga(nombres=[]){if(!abre()||!voz())return;try{trae??=Promise.all([fetch('voces.json').then(r=>r.json()),fetch('voces.mp3').then(r=>r.arrayBuffer())]);[VI,VB]=await trae}catch{trae=null;return}
- for(const k of[...base,...nombres.map(x=>'e:'+x)])if(VI[k]&&!buf[k])try{buf[k]=await ac.decodeAudioData(VB.slice(VI[k][0],VI[k][0]+VI[k][1]))}catch{}}
+async function carga(nombres=[]){if(!abre()||!voz())return;const q=vz(),lee=(f,m)=>fetch(f).then(r=>{if(!r.ok)throw 0;return r[m]()});if(cual!=q){cual=q;trae=null;VI=VB=null;buf={}}let i,d;const mio=trae??=Promise.all([lee(`voz-${q}.json`,'json'),lee(`voz-${q}.mp3`,'arrayBuffer')]);try{[i,d]=await mio}catch{if(trae==mio)trae=null;return}if(cual!=q)return;VI=i;VB=d;const bf=buf;
+ for(const k of[...base,...nombres.map(x=>'e:'+x)])if(i[k]&&!bf[k])try{bf[k]=await ac.decodeAudioData(d.slice(i[k][0],i[k][0]+i[k][1]))}catch{}}
 /* ---------- sonidos ---------- */
 function tono(t,f,d,v,tipo='square'){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.setValueAtTime(v,t+d-.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02);vivos.push({o,c:cur})}
 const chicharra=(t,d)=>{for(const[f,v,k]of[[392,.2,'sawtooth'],[415,.2,'sawtooth'],[784,.1,'square'],[196,.16,'square']])tono(t,f,d,v,k)};
@@ -19,7 +19,7 @@ function dice(t,k){const b=buf[k];if(b){const s=ac.createBufferSource(),g=ac.cre
  if(k.startsWith('e:')&&(!VI||!VI[k])&&'speechSynthesis'in window){const id=setTimeout(()=>window.PZ?.decir?.(k.slice(2)),Math.max(0,(t-ac.currentTime)*1000));vivos.push({c:cur,o:{stop(){clearTimeout(id);speechSynthesis.cancel()}}});return 1.6}return 0}
 const largoV=ks=>ks.reduce((a,k)=>a+(buf[k]?.duration||(k.startsWith('e:')?1.6:.8))+.06,0);
 /* un aviso: s sonido, v lista de voces, max segundos disponibles para hablar */
-function toca(c,t){t=Math.max(t,ac.currentTime+.005);cur=t;if(snd()&&c.s)SON[c.s](t);if(!voz()||!c.v?.length)return;let q=t+(c.s&&!c.num?DUR[c.s]+.08:0),ks=c.v;if(c.max){const h=c.max-(q-t);if(largoV(ks)>h)ks=ks.filter(k=>k.startsWith('e:'));if(largoV(ks)>h)return}for(const k of ks)q+=dice(q,k)+.06}
+function toca(c,t){t=Math.max(t,ac.currentTime+.005);cur=t;if(snd()&&c.s&&!(c.num&&voz()&&buf[c.v[0]]))SON[c.s](t);if(!voz()||!c.v?.length)return;let q=t+(c.s&&!c.num?DUR[c.s]+.08:0),ks=c.v;if(c.max){const h=c.max-(q-t);if(largoV(ks)>h)ks=ks.filter(k=>k.startsWith('e:'));if(largoV(ks)>h)return}for(const k of ks)q+=dice(q,k)+.06}
 /* al pasar solo de tramo se deja terminar lo que ya empezó; al pausar o saltear se corta todo */
 const para=suave=>{const h=ac?.currentTime||0;vivos=vivos.filter(x=>{if(suave===1&&x.c<=h+.06)return true;try{x.o.stop()}catch{}return false})};
 /* ---------- agenda: se llama en cada paso del reloj con la posición actual, en segundos ---------- */
@@ -44,4 +44,4 @@ function deBloque(b,ultimo){const F=ultimo?{s:'triple',v:['listo']}:{s:'larga',v
 const dePausa=(d,v)=>[...(d>=75?[{t:d-30,s:'tac',v:['seg30']}]:[]),...(v=='bloque'&&d>=40?[{t:d-20,v:['bloque']}]:[]),...cuenta(d,cu(d)),{t:d,s:'ini',v:[v=='serie'?'serie':'vamos']}];
 const ya=c=>{if(abre())toca(c,ac.currentTime+.02)};
 return{abre,cierra,carga,sigue,deBloque,dePausa,ya,para,get ctx(){return ac},snd,voz,cu,
- prueba(){abre();carga().then(()=>{para();const t=ac.currentTime+.1;[[0,'tac','n3'],[1,'tac','n2'],[2,'tac','n1']].forEach(([d,s,v])=>toca({s,v:[v],num:1},t+d));toca({s:'larga',v:['prueba']},t+3)})}}})();
+ prueba(){abre();para();const m=++pr;carga().then(()=>{if(m!=pr)return;para();const t=ac.currentTime+.1;for(let i=10;i>0;i--)toca({s:'tac',v:['n'+i],num:1},t+10-i);toca({s:'larga',v:['prueba']},t+10)})}}})();

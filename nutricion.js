@@ -192,11 +192,117 @@ Mate cebado sin azúcar|1|0.1|0.1|0|0|500|1/2 termo|
 Café con leche descremada|20|1.8|3|0.1|0|200|1 taza|l
 Cerveza rubia|43|0.5|3.6|0|0|473|1 lata|g
 Vino tinto|85|0.1|2.6|0|0|150|1 copa|
-Fernet con cola|85|0|9.5|0|0|300|1 vaso|`.split('\n').map(l=>{const[n,k,p,c,F,fi,g,u,t]=l.split('|');return{n,k:+k,p:+p,c:+c,f:+F,fi:+fi,g:+g,u,t:t||''}});
+Fernet con cola|85|0|9.5|0|0|300|1 vaso|
+Trucha al horno|168|24|0|7.5|0|160|1 filet|p
+Langostinos a la plancha|105|23|0.5|1|0|150|1 porción|m
+Calamares a la plancha|110|18|3.5|2|0|150|1 porción|m
+Sardinas en lata escurridas|205|24|0|12|0|90|1 lata|p
+Pollo desmenuzado al limón|160|30|1|3.5|0|150|1 porción|c
+Carré de cerdo a la plancha|205|28|0|10|0|160|1 bife|c
+Lomo salteado en tiras|195|28|1|8.5|0|160|1 porción|c
+Milanesa de merluza al horno|190|18|15|6|0.8|150|1 grande|cpgh
+Hamburguesa de garbanzos|185|9|25|5|6|110|1 medallón|g
+Seitán a la plancha|150|25|6|2.5|1|120|1 porción|gs
+Tempeh salteado|195|19|9|10|6|120|1 porción|s
+Porotos de soja cocidos|170|16|9|9|6|150|1 taza|s
+Porotos blancos cocidos|130|9|24|0.5|6.5|180|1 plato|
+Habas cocidas|110|7.6|19|0.4|5.4|150|1 porción|
+Fideos sin gluten cocidos|155|3|33|1|1.5|200|1 plato|
+Trigo sarraceno cocido|95|3.5|20|0.6|2.7|180|1 plato|
+Pan sin gluten|255|4|49|4.5|4|60|2 rebanadas|h
+Pan de masa madre|250|9|49|1.5|3|60|2 rebanadas|g
+Arepa de maíz|190|4|39|2|3|90|1 unidad|
+Tortilla de maíz|215|5.5|44|3|6|50|2 unidades|
+Muffin de huevo y verdura|140|11|4|9|1|80|1 unidad|hl
+Queso feta|265|14|4|21|0|40|1 porción|l
+Queso ricota light untable|105|10|5|5|0|40|1 cucharada|l
+Yogur vegetal de coco|75|1|7|5|0.5|180|1 pote|
+Yogur sin lactosa|60|4.5|7|1.5|0|190|1 pote|l
+Leche sin lactosa descremada|35|3.4|5|0.1|0|200|1 vaso|l
+Bebida de almendras sin azúcar|15|0.6|0.4|1.2|0.3|200|1 vaso|n
+Espárragos a la plancha|30|2.8|4.5|0.4|2.3|120|1 porción|
+Alcauciles cocidos|55|3|11|0.4|6|120|2 unidades|
+Pepino|15|0.7|3.3|0.1|0.7|120|1 unidad|
+Akusay salteado|20|1.4|3|0.4|1.2|120|1 porción|
+Hinojo crudo|31|1.2|7|0.2|3.1|100|1/2 unidad|
+Mango|62|0.8|15|0.4|1.6|150|1 porción|
+Melón|34|0.8|8|0.2|0.9|200|2 rodajas|
+Pomelo|40|0.8|10|0.1|1.4|200|1 unidad|
+Higos frescos|74|0.8|19|0.3|2.9|100|2 unidades|
+Cerezas|63|1.1|16|0.2|2.1|120|1 taza|
+Pistachos|565|20|28|45|10|25|1 puñado|n
+Castañas de cajú|555|18|30|44|3.3|25|1 puñado|n
+Semillas de girasol|585|21|20|51|8.6|15|1 cucharada|
+Tahini|595|17|21|54|9|15|1 cucharada|
+Guacamole|155|2|8|14|6|60|2 cucharadas|
+Caldo de verduras casero|12|0.5|2|0.2|0.3|250|1 taza|
+Kombucha|18|0|4.3|0|0|330|1 botella|
+Agua de coco|19|0.7|3.7|0.2|1.1|250|1 vaso|
+Sopa de verduras|38|1.4|6.5|0.8|1.5|300|1 plato|
+Humita|130|4.5|19|4.5|2.5|200|1 porción|l
+Empanada de verdura al horno|215|7|27|9|2.5|75|1 unidad|glh
+Empanada de pollo al horno|225|11|24|9.5|1.3|75|1 unidad|gch
+Canelones de verdura|135|7|13|6|1.8|250|2 unidades|glh
+Lasaña de carne|155|9.5|12|7.5|1.2|280|1 porción|glch
+Provoleta|355|25|2|28|0|80|1 porción|l
+Hummus de remolacha|165|6.5|15|9|5|50|2 cucharadas|`.split('\n').map(l=>{const[n,k,p,c,F,fi,g,u,t]=l.split('|');return{n,k:+k,p:+p,c:+c,f:+F,fi:+fi,g:+g,u,t:t||''}});
 const FO=Object.fromEntries(FOODS.map(x=>[x.n,x])),plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 
 // tipo (d desayuno, m comida, s merienda, pre antes de entrenar), lugar (c casa, a afuera, p pedir), nombre dicho, ingredientes, cómo se hace, momento preferido
 const MENUS=[
+["d","c","tostadas de masa madre con palta y huevo","Pan de masa madre:60,Palta:40,Huevo entero:110,Tomate:65","Palta pisada con limón y huevo a la plancha."],
+["d","c","arepa con queso y tomate","Arepa de maíz:90,Queso port salut light:40,Tomate:65,Café con leche descremada:200","La arepa, tres minutos por lado."],
+["d","c","muffins de huevo y verdura con fruta","Muffin de huevo y verdura:160,Naranja:180,Pan integral:30","Hacé seis el domingo y te duran tres días."],
+["d","c","bowl de yogur sin lactosa, mango y granola","Yogur sin lactosa:285,Mango:150,Granola:30,Whey protein en polvo:15","Todo frío, dos minutos.","ver"],
+["d","c","tostadas sin gluten con ricota y mermelada","Pan sin gluten:60,Queso ricota light untable:80,Mermelada:20,Clara de huevo:70","Tostalas bien, así no se desarman."],
+["d","c","avena con bebida de almendras, banana y cajú","Avena arrollada:50,Bebida de almendras sin azúcar:200,Banana:120,Castañas de cajú:12,Proteína vegetal en polvo:20","Cuatro minutos a fuego bajo."],
+["d","c","tostadas con tahini, banana y semillas","Pan integral:60,Tahini:15,Banana:120,Semillas de girasol:8,Bebida de soja sin azúcar:300,Proteína vegetal en polvo:15","Dulce y con energía para la mañana."],
+["d","r","yogur vegetal con cerezas y proteína","Yogur vegetal de coco:180,Cerezas:120,Proteína vegetal en polvo:30,Avena arrollada:30","Un bol y listo."],
+["d","r","tortillas de maíz con huevo y guacamole","Tortilla de maíz:50,Huevo revuelto:110,Guacamole:30,Pomelo:200","Todo en una sartén."],
+["m","c","trucha al horno con papas y espárragos","Trucha al horno:160,Papa hervida:200,Espárragos a la plancha:120,Aceite de oliva:5","Horno fuerte, quince minutos con limón y eneldo."],
+["m","c","langostinos salteados con arroz y verduras","Langostinos a la plancha:180,Arroz blanco cocido:200,Verduras salteadas:180,Aceite de oliva:10","Los langostinos, dos minutos por lado y nada más."],
+["m","c","carré de cerdo con puré de batata","Carré de cerdo a la plancha:160,Batata al horno:220,Hojas verdes:80,Aceite de oliva:5","Dorá el carré y dejalo reposar tapado."],
+["m","c","lomo salteado con arroz y morrones","Lomo salteado en tiras:160,Arroz blanco cocido:200,Morrones asados:100,Ensalada de tomate y cebolla:100","Fuego bien fuerte, así no suelta agua."],
+["m","c","milanesa de merluza con puré de calabaza","Milanesa de merluza al horno:150,Zapallo al horno:250,Hojas verdes:80,Aceite de oliva:10","Horno bien caliente, doce minutos."],
+["m","c","guiso de porotos blancos y verduras","Porotos blancos cocidos:270,Zapallo al horno:150,Zanahoria:100,Huevo entero:110,Aceite de oliva:5","Con laurel y pimentón. Rinde para la heladera.","inv"],
+["m","c","hamburguesas de garbanzos con ensalada y feta","Hamburguesa de garbanzos:220,Ensalada mixta sin aderezo:200,Queso feta:40","Doralas en sartén con una gota de aceite."],
+["m","c","fideos sin gluten con pollo y verduras","Fideos sin gluten cocidos:220,Pechuga de pollo cocida:150,Zucchini salteado:150,Aceite de oliva:10","Pasalos por agua fría y al salteado."],
+["m","c","ensalada tibia de trigo sarraceno y pollo","Trigo sarraceno cocido:220,Pollo desmenuzado al limón:150,Rúcula:50,Queso feta:20,Aceite de oliva:5","El trigo sarraceno no tiene gluten."],
+["m","c","tempeh con quinoa y brócoli","Tempeh salteado:140,Quinoa cocida:200,Brócoli cocido:150,Aceite de oliva:5","Marinalo diez minutos en limón y jengibre."],
+["m","c","seitán a la plancha con papas y ensalada","Seitán a la plancha:150,Papa hervida:220,Ensalada mixta sin aderezo:200,Aceite de oliva:10","Vuelta y vuelta, con ajo y limón."],
+["m","c","bowl de soja, arroz integral y palta","Porotos de soja cocidos:180,Arroz integral cocido:180,Palta:40,Pepino:120,Zanahoria:60","Limón, sésamo y a la mesa."],
+["m","c","habas con jamón y huevo","Habas cocidas:200,Jamón cocido magro:80,Huevo entero:110,Tomate:130,Pan integral:30,Aceite de oliva:5","Un clásico de primavera."],
+["m","c","tacos de maíz con carne y guacamole","Tortilla de maíz:75,Carne picada magra cocida:130,Guacamole:60,Tomate:130,Hojas verdes:50","Calentá las tortillas sobre la hornalla."],
+["m","c","pollo al limón con cuscús y espárragos","Pollo desmenuzado al limón:160,Cuscús cocido:200,Espárragos a la plancha:120,Aceite de oliva:5","El cuscús se hidrata solo mientras armás el resto."],
+["m","c","sopa de verduras con pollo y arroz","Sopa de verduras:350,Pechuga de pollo cocida:150,Arroz blanco cocido:150,Queso rallado:5","Liviana y completa para la noche.","inv"],
+["m","c","lasaña de carne con ensalada verde","Lasaña de carne:300,Hojas verdes:100,Tomate:130,Queso cottage:60","Una porción y mucha ensalada.","dom"],
+["m","c","canelones de verdura con ensalada","Canelones de verdura:300,Ensalada mixta sin aderezo:200,Queso cottage:120","Con salsa de tomate liviana."],
+["m","c","calamares con papas y ensalada","Calamares a la plancha:200,Papa hervida:200,Rúcula:50,Tomate:130,Aceite de oliva:10","Un minuto y medio por lado, si no se ponen duros."],
+["m","c","pescado al wok con akusay y fideos de arroz","Merluza al horno:180,Fideos de arroz cocidos:180,Akusay salteado:180,Aceite de oliva:10","Jengibre, limón y soja baja en sodio."],
+["m","r","sardinas con papa y tomate","Sardinas en lata escurridas:90,Papa hervida:250,Tomate:130,Huevo entero:55","Lata, papa y limón. Rico en omega 3."],
+["m","r","tostada de masa madre con pollo y palta","Pan de masa madre:90,Pollo desmenuzado al limón:130,Palta:40,Tomate:130","Diez minutos con el pollo ya hecho."],
+["m","r","ensalada de porotos blancos, atún y pepino","Porotos blancos cocidos:180,Atún al natural escurrido:120,Pepino:120,Tomate:130,Aceite de oliva:10","Dos latas y un cuchillo."],
+["m","r","arepas rellenas de carne desmechada","Arepa de maíz:180,Bocha de carne desmechada:130,Tomate:130","Abrilas al medio y rellená."],
+["m","r","omelette de espárragos con pan sin gluten","Huevo revuelto:165,Espárragos a la plancha:120,Pan sin gluten:60,Queso cottage:60","Una sartén, siete minutos."],
+["m","a","trucha grillada con ensalada","Trucha al horno:180,Ensalada mixta sin aderezo:250,Papa hervida:150,Aceite de oliva:5","Pedila sin manteca."],
+["m","a","lomo al champiñón con papas al natural","Bife de lomo a la plancha:180,Champiñones salteados:120,Papa hervida:200","Pedí la salsa aparte."],
+["m","a","canelones de verdura y ensalada","Canelones de verdura:300,Ensalada mixta sin aderezo:200","Media porción de pan alcanza."],
+["m","p","empanadas de pollo con ensalada","Empanada de pollo al horno:225,Ensalada mixta sin aderezo:200","Tres empanadas y ensalada en casa."],
+["m","p","empanadas de verdura y yogur","Empanada de verdura al horno:150,Hojas verdes:80,Yogur griego natural descremado:170","Dos empanadas y cerrá con el yogur."],
+["m","p","tacos de cerdo con guacamole","Tortilla de maíz:75,Carré de cerdo a la plancha:150,Guacamole:60,Ensalada de tomate y cebolla:100","Pedilos sin crema."],
+["s","c","tostadas con hummus de remolacha y pepino","Pan integral:60,Hummus de remolacha:50,Pepino:120,Huevo entero:55","De color y con fibra."],
+["s","c","yogur sin lactosa con higos y pistachos","Yogur sin lactosa:285,Higos frescos:100,Pistachos:12,Whey protein en polvo:15","Bien de estación.","ver"],
+["s","c","arepa con queso cottage","Arepa de maíz:90,Queso cottage:120,Tomate:65","Una arepa alcanza."],
+["s","c","licuado de cerezas y proteína","Leche sin lactosa descremada:300,Cerezas:120,Whey protein en polvo:25,Avena arrollada:15","Con las cerezas congeladas queda cremoso."],
+["s","c","tostada sin gluten con mantequilla de maní y banana","Pan sin gluten:60,Mantequilla de maní:15,Banana:60,Leche descremada:200","Dulce, sin harinas de trigo."],
+["s","r","muffins de huevo y una fruta","Muffin de huevo y verdura:160,Manzana:180","Si los tenés hechos, un minuto."],
+["s","r","pan de masa madre con jamón y pepino","Pan de masa madre:60,Jamón cocido magro:75,Pepino:60,Queso untable descremado:30","Fresco y salado."],
+["s","r","melón con jamón y queso","Melón:300,Jamón cocido magro:75,Queso port salut light:30","Cinco cubos de melón por feta.","ver"],
+["s","r","yogur vegetal con proteína y mango","Yogur vegetal de coco:180,Proteína vegetal en polvo:25,Mango:150","Sin lácteos ni soja."],
+["pre","c","arepa chica con miel","Arepa de maíz:90,Miel:15,Mandarina:100","Sin gluten y de energía rápida."],
+["pre","c","mango y galletas de arroz","Mango:150,Galletas de arroz:18,Miel:15","Una hora antes va muy bien.","ver"],
+["pre","r","agua de coco y banana","Agua de coco:250,Banana:120","Hidrata y suma carbohidratos."],
+["pre","r","pan de masa madre con mermelada","Pan de masa madre:60,Mermelada:20","Con agua, una hora y media antes."],
 ['d','c','tostadas con huevo y café con leche','Pan integral:60,Huevo entero:110,Café con leche descremada:200,Naranja:180','Huevos revueltos en sartén antiadherente, tres minutos.'],
 ['d','c','tostadas con queso, mermelada y café con leche','Pan integral:60,Queso untable descremado:45,Mermelada:20,Café con leche descremada:200,Huevo entero:55','El huevo, duro de la noche anterior, te salva la proteína.'],
 ['d','c','yogur con avena y banana','Yogur griego natural descremado:255,Avena arrollada:40,Banana:120','Mezclá todo la noche anterior y a la mañana está listo.'],
@@ -349,14 +455,14 @@ const MENUS=[
 ].map(([k,l,n,i,h,w])=>({k,l,n,h,w:w||'',i:i.split(',').map(x=>{const a=x.split(':');if(!FO[a[0]])throw Error(a[0]);return[FO[a[0]],+a[1]]})}));
 // medidas de cocina: media milanesa, dos rebanadas, un plato
 // qué puede reemplazar a qué, igualando lo que importa de cada grupo
-const GRU=[['p','Proteína',['Pechuga de pollo cocida','Muslo de pollo sin piel cocido','Bife de lomo a la plancha','Cuadril a la plancha','Peceto al horno','Solomillo de cerdo','Matambrito de cerdo','Pavo al horno','Bocha de carne desmechada','Albóndigas de carne al horno','Osobuco braseado','Hamburguesa de lentejas','Vacío cocido','Carne picada magra cocida','Hamburguesa casera de carne','Milanesa de pollo al horno','Bondiola de cerdo cocida','Atún al natural escurrido','Merluza al horno','Salmón a la plancha','Huevo entero','Huevo revuelto','Ricota magra','Tofu firme']],
-['c','Guarnición',['Papa hervida','Batata al horno','Arroz blanco cocido','Arroz integral cocido','Fideos cocidos','Quinoa cocida','Cuscús cocido','Trigo burgol cocido','Mijo cocido','Fideos de arroz cocidos','Choclo cocido','Arvejas cocidas','Porotos negros cocidos','Puré de papa con leche','Polenta cocida','Garbanzos cocidos','Lentejas cocidas','Pan francés','Pan integral']],
-['v','Verdura',['Ensalada mixta sin aderezo','Hojas verdes','Tomate','Zanahoria','Brócoli cocido','Zapallo al horno','Espinaca cocida','Verduras salteadas','Berenjena al horno','Zucchini salteado','Chauchas cocidas','Coliflor asada','Repollo colorado','Champiñones salteados','Morrones asados','Ensalada de tomate y cebolla','Rúcula']],
-['c','Pan o cereal',['Pan integral','Pan de centeno','Pan árabe integral','Panqueque de avena y huevo','Chipá','Pan de molde blanco','Pan francés','Galletas de arroz','Avena arrollada','Granola','Barra de cereal']],
-['c','Fruta',['Banana','Manzana','Naranja','Mandarina','Pera','Frutillas','Durazno','Ciruelas','Kiwi','Uvas','Jugo de naranja exprimido']],
-['p','Lácteo o proteína',['Yogur griego natural descremado','Skyr natural','Queso cottage','Kéfir natural','Queso port salut light','Lomo de cerdo ahumado','Leche descremada','Ricota magra','Whey protein en polvo','Proteína vegetal en polvo','Jamón cocido magro','Queso untable descremado','Clara de huevo','Huevo entero','Barra de proteína','Bebida de soja sin azúcar']],
-['k','Para untar',['Queso untable descremado','Palta','Mermelada','Miel','Hummus','Mantequilla de maní','Dulce de leche','Ricota magra']],
-['k','Queso o grasa',['Queso cremoso','Muzzarella','Palta','Aceite de oliva','Queso rallado','Almendras','Nueces']],
+const GRU=[['p','Proteína',['Pechuga de pollo cocida','Muslo de pollo sin piel cocido','Bife de lomo a la plancha','Cuadril a la plancha','Peceto al horno','Solomillo de cerdo','Matambrito de cerdo','Pavo al horno','Bocha de carne desmechada','Albóndigas de carne al horno','Osobuco braseado','Hamburguesa de lentejas','Vacío cocido','Carne picada magra cocida','Hamburguesa casera de carne','Milanesa de pollo al horno','Bondiola de cerdo cocida','Atún al natural escurrido','Merluza al horno','Salmón a la plancha','Huevo entero','Huevo revuelto','Ricota magra','Tofu firme','Trucha al horno','Langostinos a la plancha','Calamares a la plancha','Pollo desmenuzado al limón','Carré de cerdo a la plancha','Lomo salteado en tiras','Milanesa de merluza al horno','Hamburguesa de garbanzos','Seitán a la plancha','Tempeh salteado']],
+['c','Guarnición',['Papa hervida','Batata al horno','Arroz blanco cocido','Arroz integral cocido','Fideos cocidos','Quinoa cocida','Cuscús cocido','Trigo burgol cocido','Mijo cocido','Fideos de arroz cocidos','Choclo cocido','Arvejas cocidas','Porotos negros cocidos','Puré de papa con leche','Polenta cocida','Garbanzos cocidos','Lentejas cocidas','Pan francés','Pan integral','Porotos blancos cocidos','Habas cocidas','Fideos sin gluten cocidos','Trigo sarraceno cocido','Arepa de maíz','Tortilla de maíz']],
+['v','Verdura',['Ensalada mixta sin aderezo','Hojas verdes','Tomate','Zanahoria','Brócoli cocido','Zapallo al horno','Espinaca cocida','Verduras salteadas','Berenjena al horno','Zucchini salteado','Chauchas cocidas','Coliflor asada','Repollo colorado','Champiñones salteados','Morrones asados','Ensalada de tomate y cebolla','Rúcula','Espárragos a la plancha','Pepino','Akusay salteado','Alcauciles cocidos','Hinojo crudo','Sopa de verduras']],
+['c','Pan o cereal',['Pan integral','Pan de centeno','Pan árabe integral','Panqueque de avena y huevo','Chipá','Pan de molde blanco','Pan francés','Galletas de arroz','Avena arrollada','Granola','Barra de cereal','Pan sin gluten','Pan de masa madre','Arepa de maíz']],
+['c','Fruta',['Banana','Manzana','Naranja','Mandarina','Pera','Frutillas','Durazno','Ciruelas','Kiwi','Uvas','Jugo de naranja exprimido','Mango','Melón','Pomelo','Higos frescos','Cerezas']],
+['p','Lácteo o proteína',['Yogur griego natural descremado','Skyr natural','Queso cottage','Kéfir natural','Queso port salut light','Lomo de cerdo ahumado','Leche descremada','Ricota magra','Whey protein en polvo','Proteína vegetal en polvo','Jamón cocido magro','Queso untable descremado','Clara de huevo','Huevo entero','Barra de proteína','Bebida de soja sin azúcar','Yogur sin lactosa','Yogur vegetal de coco','Leche sin lactosa descremada','Muffin de huevo y verdura']],
+['k','Para untar',['Queso untable descremado','Palta','Mermelada','Miel','Hummus','Mantequilla de maní','Dulce de leche','Ricota magra','Tahini','Guacamole','Hummus de remolacha','Queso ricota light untable']],
+['k','Queso o grasa',['Queso cremoso','Muzzarella','Palta','Aceite de oliva','Queso rallado','Almendras','Nueces','Pistachos','Castañas de cajú','Queso feta']],
 ['v','Para tomar',['Mate cebado sin azúcar','Café con leche descremada','Leche descremada']]];
 const CAMB=[...new Set(GRU.flatMap(g=>g[2]))].filter(n=>!FO[n]);if(CAMB.length)throw Error(CAMB.join());
 function cambios(x){const o=new Map;for(const[k,g,l]of GRU)if(l.includes(x.n))for(const n of l){if(n==x.n||o.has(n)||banned(FO[n])||day(S.d).no?.[n])continue;const y=FO[n],per=k=='v'?null:y[k];if(k!='v'&&per<1)continue;const gr=quant(y,k=='v'?y.g:cl(x[k]/per*100,y.g*.5,y.g*(/^Huevo/.test(n)?4:k=='p'?2.2:2.5)));const z=portion(y,gr);if(k!='v'&&z[k]<x[k]*.65)continue;o.set(n,{...z,gr:g,dif:Math.abs(z.k-x.k)/Math.max(80,x.k)+Math.abs(z.p-x.p)/Math.max(12,x.p)})}return[...o.values()].sort((a,b)=>a.dif-b.dif)}
@@ -372,7 +478,7 @@ const portion=(x,g)=>({n:x.n,g,k:x.k*g/100,p:x.p*g/100,c:x.c*g/100,f:x.f*g/100,f
 const IK=(k,a)=>k=='vaso'?'vaso_'+(a||'agua'):k=='pote'?'pote_'+a:k=='legumbre'?(a=='g'?'garbanzos':'lentejas'):k=='arroz'&&a?'arrozint':k,im=(k,s=1,x=0,y=0,r=0)=>`<image href="img/${k}.webp" x="-60" y="-60" width="120" height="120" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`,foto=n=>{const s=spr(n);return s[1]?`<img src="img/${IK(s[1],s[2])}.webp" alt="" width="60" height="60" loading="lazy" style="flex:none">`:'<span style="width:60px;flex:none"></span>'};
 // de un nombre de alimento a su dibujo; sirve también para lo que propone el asistente
 const SPR=[[/^(aceite|sal\b|az[uú]car|vinagre|prote[ií]na|whey|semilla)|rallado/,''],[/pur[eé]|polenta/,'pure'],[/caf[eé]|cortado|capuch/,'cafe'],[/(^|\s)mate(\s|$)/,'mate'],[/jugo|naranjada|licuado de naranja/,'vaso','jugo'],[/gaseosa|coca|fernet/,'vaso','cola'],[/vino/,'vaso','vino'],[/cerveza/,'vaso','cerveza'],[/leche|k[eé]fir|bebida de soja|licuado|yogur bebible|batido/,'vaso','leche'],[/isot[oó]nica|agua/,'vaso'],[/(^|\s)t[eé](\s|$)/,'vaso','jugo'],
-[/empanada/,'empanada'],[/pizza|fugaz/,'pizza'],[/milanesa/,'mila'],[/berenjena|zucchini|morr[oó]n|chaucha|coliflor|repollo|champi/,'verduras'],[/gelatina/,'pote','mermelada'],[/postre|helado/,'yogur'],[/turr[oó]n/,'barra'],[/bizcoch/,'galleta'],[/bud[ií]n|churro/,'pan'],[/picada de/,'queso'],[/hamburguesa/,'burger'],[/panqueque/,'tortilla'],[/chip[aá]/,'pan'],[/desmechada|alb[oó]ndiga/,'picada'],[/pan [aá]rabe/,'galleta'],[/ahumado/,'jamon'],[/arveja/,'legumbre','g'],[/s[aá]ndwich|tostado|chorip/,'tostado'],[/tarta/,'tarta'],[/tortilla de papa/,'tortilla'],[/guiso|locro|sopa|cazuela/,'guiso'],[/lenteja|poroto/,'legumbre'],[/garbanzo/,'legumbre','g'],[/pollo|pavo/,'pollo'],[/picada|soja textur|bolo/,'picada'],[/cuadril|peceto|osobuco|matambr|solomillo|bife|asado a|asado de|vac[ií]o|lomo|carne|bondiola|chorizo|entra[nñ]a|colita/,'bife'],[/at[uú]n|caballa/,'atun'],[/salm[oó]n/,'salmon'],[/merluza|pescado|camar/,'pescado'],[/[nñ]oqui/,'noquis'],[/raviol|sorrent/,'ravioles'],[/fideo|pasta|tallar|spag/,'fideos'],[/fideos de arroz/,'fideos'],[/arroz integral|quinoa|cusc|burgol|mijo/,'arroz','int'],[/galletas? de arroz|galletit/,'galleta'],[/arroz/,'arroz'],[/fritas/,'fritas'],[/batata/,'batata'],[/papa|mandioca/,'papa'],[/br[oó]coli/,'brocoli'],[/zapallo|calabaza/,'zapallo'],[/salteada|verdura|wok/,'verduras'],[/ensalada/,'ensalada'],[/hojas|espinaca|lechuga|r[uú]cula/,'hojas'],[/zanahoria/,'zanahoria'],[/tomate/,'tomate'],[/clara/,'huevo'],[/revuelto|omelet/,'revuelto'],[/huevo/,'huevo'],[/medialuna|factura/,'medialuna'],[/pan franc|pancito|figaz/,'pan'],[/pan|tostada/,'tosta'],[/yogur|skyr/,'yogur'],[/avena|granola|copos/,'avena'],[/banana/,'banana'],[/naranja|mandarina|pomelo/,'citrico'],[/manzana|pera|durazno|ciruela/,'manzana'],[/fruta|frutilla|ar[aá]ndano|uva|kiwi|sand[ií]a|anan|mel[oó]n/,'fruta'],[/palta/,'palta'],[/ricota|cottage/,'ricota'],[/untable/,'pote','queso'],[/hummus/,'pote','hummus'],[/queso|muzza/,'queso'],[/jam[oó]n/,'jamon'],[/tofu/,'tofu'],[/mermelada/,'pote','mermelada'],[/miel/,'pote','miel'],[/dulce de leche|mantequilla/,'pote','dulce'],[/manteca/,'pote','queso'],[/barra|alfajor|chocolate/,'barra'],[/almendra|nuez|nueces|man[ií]/,'frutos'],[/./,'otro']];
+[/empanada/,'empanada'],[/arepa|tortilla de ma[ií]z/,'galleta'],[/muffin/,'revuelto'],[/agua de coco|bebida de almendra/,'vaso','leche'],[/kombucha/,'vaso','jugo'],[/canelon|lasa[nñ]a/,'tarta'],[/tahini/,'pote','miel'],[/pistacho|caj[uú]|girasol/,'frutos'],[/cereza|higo|mango/,'fruta'],[/trucha/,'salmon'],[/langostino|calamar|sardina/,'pescado'],[/seit[aá]n|carr[eé]/,'bife'],[/tempeh/,'tofu'],[/haba|porotos de soja/,'legumbre','g'],[/sarraceno/,'arroz','int'],[/esp[aá]rrago|akusay|alcaucil|hinojo|pepino/,'verduras'],[/guacamole/,'palta'],[/humita/,'pure'],[/provoleta/,'queso'],[/pizza|fugaz/,'pizza'],[/milanesa/,'mila'],[/berenjena|zucchini|morr[oó]n|chaucha|coliflor|repollo|champi/,'verduras'],[/gelatina/,'pote','mermelada'],[/postre|helado/,'yogur'],[/turr[oó]n/,'barra'],[/bizcoch/,'galleta'],[/bud[ií]n|churro/,'pan'],[/picada de/,'queso'],[/hamburguesa/,'burger'],[/panqueque/,'tortilla'],[/chip[aá]/,'pan'],[/desmechada|alb[oó]ndiga/,'picada'],[/pan [aá]rabe/,'galleta'],[/ahumado/,'jamon'],[/arveja/,'legumbre','g'],[/s[aá]ndwich|tostado|chorip/,'tostado'],[/tarta/,'tarta'],[/tortilla de papa/,'tortilla'],[/guiso|locro|sopa|cazuela/,'guiso'],[/lenteja|poroto/,'legumbre'],[/garbanzo/,'legumbre','g'],[/pollo|pavo/,'pollo'],[/picada|soja textur|bolo/,'picada'],[/cuadril|peceto|osobuco|matambr|solomillo|bife|asado a|asado de|vac[ií]o|lomo|carne|bondiola|chorizo|entra[nñ]a|colita/,'bife'],[/at[uú]n|caballa/,'atun'],[/salm[oó]n/,'salmon'],[/merluza|pescado|camar/,'pescado'],[/[nñ]oqui/,'noquis'],[/raviol|sorrent/,'ravioles'],[/fideo|pasta|tallar|spag/,'fideos'],[/fideos de arroz/,'fideos'],[/arroz integral|quinoa|cusc|burgol|mijo/,'arroz','int'],[/galletas? de arroz|galletit/,'galleta'],[/arroz/,'arroz'],[/fritas/,'fritas'],[/batata/,'batata'],[/papa|mandioca/,'papa'],[/br[oó]coli/,'brocoli'],[/zapallo|calabaza/,'zapallo'],[/salteada|verdura|wok/,'verduras'],[/ensalada/,'ensalada'],[/hojas|espinaca|lechuga|r[uú]cula/,'hojas'],[/zanahoria/,'zanahoria'],[/tomate/,'tomate'],[/clara/,'huevo'],[/revuelto|omelet/,'revuelto'],[/huevo/,'huevo'],[/medialuna|factura/,'medialuna'],[/pan franc|pancito|figaz/,'pan'],[/pan|tostada/,'tosta'],[/yogur|skyr/,'yogur'],[/avena|granola|copos/,'avena'],[/banana/,'banana'],[/naranja|mandarina|pomelo/,'citrico'],[/manzana|pera|durazno|ciruela/,'manzana'],[/fruta|frutilla|ar[aá]ndano|uva|kiwi|sand[ií]a|anan|mel[oó]n/,'fruta'],[/palta/,'palta'],[/ricota|cottage/,'ricota'],[/untable/,'pote','queso'],[/hummus/,'pote','hummus'],[/queso|muzza/,'queso'],[/jam[oó]n/,'jamon'],[/tofu/,'tofu'],[/mermelada/,'pote','mermelada'],[/miel/,'pote','miel'],[/dulce de leche|mantequilla/,'pote','dulce'],[/manteca/,'pote','queso'],[/barra|alfajor|chocolate/,'barra'],[/almendra|nuez|nueces|man[ií]/,'frutos'],[/./,'otro']];
 const spr=n=>{const q=n.toLowerCase();return SPR.find(x=>x[0].test(q))},DRK={cafe:1,mate:1,vaso:1};
 function plato(it,o={}){const S0=it.map(x=>({n:x.n,g:x.g,s:spr(x.n)})).filter(x=>x.s[1]),q=x=>FO[x.n]?x.g/unit(FO[x.n]).g:x.g/90;
  let dr=S0.filter(x=>DRK[x.s[1]]),fd=S0.filter(x=>!DRK[x.s[1]]);const has=k=>fd.find(x=>x.s[1]==k),drop=k=>fd=fd.filter(x=>x.s[1]!=k);let over={};
@@ -400,9 +506,10 @@ const kgNow=()=>{const w=Object.values(S.days).filter(x=>x.kg).sort((a,b)=>a.d<b
 // el entrenamiento sale del plan o de la sesión hecha; tr guarda otra actividad del día (una caminata) u off si no entrena
 const train=d=>{const g=HOST()?.entreno(d),o=day(d).tr;if(g===undefined)return o?(o.off?null:o):S.p.wk[dt(d).getDay()];if(g?.hecho)return g;if(o?.off)return null;return g||o||null};
 const kcTr=(tr,kg)=>tr?tr.kc??Math.max(0,((SP[tr.s]?.[1]||5)-1)*[.8,1,1.2][(tr.i||2)-1])*kg*tr.m/60:0,extra=d=>{const o=day(d).tr,t=train(d);return o&&!o.off&&t&&(o.s!=t.s||o.m!=t.m||o.t!=t.t)&&!(t.hecho&&o.s==t.s)?o:null};
-const gated=p=>num(p.age)<18||['ren','emb','tca'].some(x=>p.flags.includes(x));
+const gated=p=>num(p.age)<18||p.flags.includes('tca')||(!p.pro&&['ren','emb'].some(x=>p.flags.includes(x)));
 function target(d){const p=S.p,kg=kgNow(),cm=num(p.cm),tr=train(d),bmi=kg/(cm/100)**2;
  const bmr=10*kg+6.25*cm-5*num(p.age)+(p.sex=='m'?5:-161),xt=extra(d),ex=kcTr(tr,kg)+kcTr(xt,kg),tdee=(bmr*num(p.act))*(1+(p.adj||0))+ex;
+ if(p.pro){const m=p.pro[tr?'ent':'des'];return{k:m.k,p:m.p,c:m.c,f:m.f,fi:Math.round(m.k/1000*14),w:p.pro.agua||2000,bmr,tdee,ex,tr,xt,kg,goal:p.goal,ea:0,pro:1}}
  let goal=p.goal,k=tdee;if(goal=='perder'&&bmi<20)goal='mantener';
  if(goal=='perder')k-=Math.min(550,tdee*(tr?.17:.2));if(goal=='ganar')k+=Math.min(350,tdee*.1);
  if(goal=='perder')k=Math.max(k,bmr);
@@ -428,7 +535,8 @@ function slots(d){const p=S.p,T=target(d),tr=T.tr,W=wake(tr),B=mm(p.bed)<=W?mm(p
 const nut=(it,t)=>`<div class="nut${t?' t':''}"><span><b>${f(sum(it,'k'))}</b>kcal</span><span><b>${f(sum(it,'p'),it.length<2&&sum(it,'p')<10?1:0)} g</b>proteína</span><span><b>${f(sum(it,'c'),it.length<2&&sum(it,'c')<10?1:0)} g</b>carbos</span><span><b>${f(sum(it,'f'),it.length<2&&sum(it,'f')<10?1:0)} g</b>grasas</span></div>`;
 
 // "sin pescado, salvo atún": lo que la persona aclara por escrito vale más que la marca general
-function banned(x){const p=S.p,t=x.t||'',fr=plain(p.free||'');if(/^(atun)/.test(plain(x.n))&&/(apto|solo|salvo|menos|excepto|si puedo)[^.]*atun/.test(fr))return p.diet!='omni';return p.res.some(r=>t.includes(r))||(p.diet!='omni'&&/[cpm]/.test(t))||(p.diet=='vegan'&&/[lha]/.test(t))}
+const evita=n=>(S.p.ev||[]).some(e=>{const q=plain(e).replace(/(es|s)$/,'');return q.length>2&&plain(n).includes(q)});
+function banned(x){if(evita(x.n))return true;const p=S.p,t=x.t||'',fr=plain(p.free||'');if(/^(atun)/.test(plain(x.n))&&/(apto|solo|salvo|menos|excepto|si puedo)[^.]*atun/.test(fr))return p.diet!='omni';return p.res.some(r=>t.includes(r))||(p.diet!='omni'&&/[cpm]/.test(t))||(p.diet=='vegan'&&/[lha]/.test(t))}
 
 function fuelIn(tr){if(!tr)return'';if(tr.m<75||!SP[tr.s]?.[2])return'Agua a sed alcanza.';return tr.m>150?'Hasta 90 g de carbohidratos por hora, mezclando glucosa y fructosa, y sodio.':'30 a 60 g de carbohidratos por hora, más agua con sodio.'}
 const last=n=>Array.from({length:n},(_,i)=>shift(today(),-i)),full=d=>{const x=S.days[d];return x&&sum(ents(d),'k')>(x.tg||target(d).k)*.6};
@@ -439,7 +547,7 @@ function signals(){const o=[],D=last(15).slice(1),L=D.filter(full),T=target(toda
  const so=D.slice(0,7).map(d=>S.days[d]?.so).filter(Boolean),en=D.slice(0,7).map(d=>S.days[d]?.en).filter(Boolean);if(so.length>=4&&avg(so)>=3.8&&avg(en)<=2.5)o.push(['Dolor alto y poca energía','Varios días seguidos. Bajá la carga dos o tres días y revisá sueño y carbohidratos.']);
  const pr=L.filter(d=>sum(ents(d),'p')<target(d).p*.8);if(L.length>=4&&pr.length/L.length>.5)o.push(['La proteína queda corta',`En ${pr.length} de ${L.length} días no llegaste al 80 % del objetivo.`]);return o}
 function slope(w){if(w.length<2)return 0;const x=avg(w.map(a=>a[0])),y=avg(w.map(a=>a[1])),v=w.reduce((s,a)=>s+(a[0]-x)**2,0);return v?w.reduce((s,a)=>s+(a[0]-x)*(a[1]-y),0)/v:0}
-function adapt(){const D=last(29).slice(1),L=D.filter(full),w=D.filter(d=>S.days[d]?.kg).map(d=>[(dt(d)-dt(today()))/864e5,S.days[d].kg]);if(L.length<14||w.length<8||w[0][0]-w.at(-1)[0]<14)return{need:[L.length,w.length]};
+function adapt(){if(S.p?.pro)return{need:[0,0],pro:1};const D=last(29).slice(1),L=D.filter(full),w=D.filter(d=>S.days[d]?.kg).map(d=>[(dt(d)-dt(today()))/864e5,S.days[d].kg]);if(L.length<14||w.length<8||w[0][0]-w.at(-1)[0]<14)return{need:[L.length,w.length]};
  const real=avg(L.map(d=>sum(ents(d),'k')))-slope(w)*7700,ex=avg(L.map(d=>target(d).ex)),base=target(today()).bmr*num(S.p.act);return{real,est:base*(1+(S.p.adj||0))+ex,adj:cl((real-ex)/base-1,-.15,.15)}}
 
 
@@ -462,7 +570,7 @@ const E0=s=>s.e.length>0,sk=(d,s)=>!!day(d).sk?.[s.n];
 const FAM=n=>/^(Yogur|Skyr|Kéfir)/.test(n)?'yogur':/^(Pechuga|Muslo|Pavo|Milanesa de pollo)/.test(n)?'ave':/^(Bife|Vacío|Cuadril|Peceto|Osobuco|Carne|Hamburguesa casera|Milanesa de carne|Bocha|Albóndigas|Asado)/.test(n)?'vaca':/cerdo|^Bondiola|^Lomo de cerdo/i.test(n)?'cerdo':/^(Huevo|Clara|Tortilla de papas|Panqueque)/.test(n)?'huevo':/^(Atún|Caballa)/.test(n)?'atun':/^(Merluza|Salmón)/.test(n)?'pescado':/^(Lentejas|Garbanzos|Porotos|Guiso|Hamburguesa de)/.test(n)?'legumbre':/^(Queso|Ricota)/.test(n)?'queso':n;
 const eje=it=>{const N=it.map(x=>x[0]?{n:x[0].n,p:x[0].p*x[1],c:x[0].c*x[1]}:{n:x.n,p:x.p,c:x.c}),m=k=>N.slice().sort((a,b)=>b[k]-a[k])[0];return[FAM(m('p')?.n||''),m('c')?.n||'']};
 const usado=d=>{const x=day(d),g={};for(const e of ents(d))if(e.mn)(g[e.mn]??=[]).push(e);const v=Object.entries(g).map(([n,it])=>({n,it})),k=new Set(v.map(m=>m.n));for(const s in x.pl||{})if(x.pl[s]&&!k.has(x.pl[s].n)){v.push(x.pl[s]);k.add(x.pl[s].n)}if(d<today()||x.sv==3)for(const s in x.sug||{})if(x.sug[s]&&!x.pl?.[s]&&!k.has(x.sug[s].n))v.push({...x.sug[s],s});return v};
-function opciones(s,lug,D0=S.d){const T=s.t,p_omni=S.p.diet=='omni',seed=dt(D0).getDate()+dt(D0).getMonth()*31,dow=dt(D0).getDay(),dd=dt(D0).getDate(),rec=[1,2,3].flatMap(i=>ents(shift(D0,-i)).map(e=>e.mn)).filter(Boolean),baja=target(D0).goal=='perder',fijo=sug(D0,s)?.n;
+function opciones(s,lug,D0=S.d){const T=s.t,p_omni=S.p.diet=='omni',seed=dt(D0).getDate()+dt(D0).getMonth()*31,dow=dt(D0).getDay(),dd=dt(D0).getDate(),rec=[1,2,3].flatMap(i=>ents(shift(D0,-i)).map(e=>e.mn)).filter(Boolean),baja=target(D0).goal=='perder',fijo=S.p.menu?.[dow]?.[s.n]||sug(D0,s)?.n;
  // no repetir en el día lo que ya comió, eligió o tiene sugerido en otra comida, ni mañana lo de hoy
  const ORD=['Desayuno','Media mañana','Antes de entrenar','Almuerzo','Merienda','Después de entrenar','Cena'],rep=ents(D0).map(e=>e.mn).filter(Boolean);
  for(const[c,m]of Object.entries(day(D0).pl||{}))if(m&&c!=s.n)rep.push(m.n);for(const[c,m]of Object.entries(day(D0).sug||{}))if(m&&!day(D0).pl?.[c]&&ORD.indexOf(c)<ORD.indexOf(s.n))rep.push(m.n);
@@ -537,7 +645,7 @@ const resumen=b=>{const T=b.T,tr=T.tr,ex=tr?Math.round(T.ex):0,n=nm(nowT()),ts=t
 const macros=(E,T)=>`<div class="mac">${[['p','Proteína'],['c','Carbohidratos'],['f','Grasas']].map(([q,n])=>`<div><b>${f(sum(E,q))}</b><span class="s"> / ${T[q]} g</span><span class="bar"><i style="width:${cl(sum(E,q)/T[q]*100,0,100)}%;${q=='p'?'background:var(--gap)':''}"></i></span><span class="s">${n}</span></div>`).join('')}</div>`;
 const agua=(d)=>{const V=Math.round(target(d).w/250),v=Math.round((day(d).w||0)/250);return`<div class="card"><div class="row" style="margin-bottom:12px"><h3 class="x">Agua</h3><span class="s n">${f((day(d).w||0)/1000,2)} de ${f(target(d).w/1000,2)} L</span></div><div class="agua">${Array.from({length:Math.max(V,v)},(_,i)=>`<button class="${i<v?'f':''}" data-n="vaso" data-v="${i+1==v?i:i+1}" aria-label="${i+1} vasos"></button>`).join('')}</div></div>`};
 const cuerpo=d=>{const x=day(d);return`<div class="card"><div class="row" style="margin-bottom:12px"><h3 class="x">Cuerpo y descanso</h3><button class="txt" data-n="ck">${x.sl||x.kg||x.ci||x.en?'Editar':'Anotar'}</button></div><div class="st" style="grid-template-columns:repeat(4,1fr)"><div><b>${x.sl?f(x.sl,1):'–'}</b><span class="s">h de sueño</span></div><div><b>${x.kg?f(x.kg,1):'–'}</b><span class="s">kg</span></div><div><b>${x.ci?f(x.ci,1):'–'}</b><span class="s">cm cintura</span></div><div><b>${x.en||'–'}</b><span class="s">energía de 5</span></div></div></div>`};
-const cab=()=>`<header class="hd"><h1>Nutrition</h1><button data-n="oir" aria-label="Escuchar" id="oir">${ic(S.sp?'stop':'son')}</button></header><div class="chips" style="margin-top:-14px">${[['hoy','Hoy'],['diario','Diario'],['prog','Balance']].map(([v,t])=>`<button class="chip" data-n="tab" data-v="${v}" aria-pressed="${S.tab==v}">${t}</button>`).join('')}</div>`;
+const cab=()=>`<header class="hd"><h1>Nutrición</h1><button data-n="oir" aria-label="Escuchar" id="oir">${ic(S.sp?'stop':'son')}</button></header><div class="chips" style="margin-top:-14px">${[['hoy','Hoy'],['diario','Diario'],['prog','Balance']].map(([v,t])=>`<button class="chip" data-n="tab" data-v="${v}" aria-pressed="${S.tab==v}">${t}</button>`).join('')}</div>`;
 
 /* ---------- pantallas ---------- */
 const V={
@@ -567,7 +675,7 @@ prog(){const D=last(14).reverse(),B=D.map(d=>[d,balance(d)]),ok=last(365).map(d=
  <section class="card"><h3>${cap(m0.toLocaleDateString('es-AR',{month:'long'}))}</h3><div class="cal">${['L','M','M','J','V','S','D'].map(q=>`<span>${q}</span>`).join('')}${'<span></span>'.repeat(of)}${Array.from({length:nd},(_,i)=>{const d=iso(new Date(y,mo,i+1,12)),e=d<=t?balance(d).e:'vacio',c=['si','parcial','exceso','poco'].includes(e);return`<button data-n="abre" data-v="${d}" ${d>t?'disabled':''} style="${c?`background:${COL[e]};color:var(--on)`:e=='incompleto'?'box-shadow:inset 0 0 0 2px var(--soft)':''}">${i+1}</button>`}).join('')}</div><p class="s" style="margin-top:12px">Verde: déficit logrado. Amarillo: a medias o comiste muy poco. Rojo: sin déficit. Con borde: faltan comidas.</p></section>
  ${sg.length?`<section class="card"><h3>Para mirar</h3>${sg.map(q=>`<p style="margin-top:10px"><b style="font-weight:600">${q[0]}.</b> <span class="s" style="font-size:16px">${q[1]}</span></p>`).join('')}</section>`:''}
  <section class="card"><div class="row"><h3 class="x">Tu semana de carga</h3><button class="txt" data-a="tabsub" data-v="semana">Cambiar</button></div>${semana()}</section>
- <section class="card"><h3>Tu gasto real</h3>${A.need?`<p class="s">Lo que gastás ahora es una estimación por fórmula. Con 14 días completos y 8 pesajes lo mido con tus datos. Vas ${Math.min(14,A.need[0])} y ${Math.min(8,A.need[1])}.</p>`:`<p>Según tu peso, unas ${f(A.real)} kcal por día. Tu plan usa ${f(A.est)}.</p>${Math.abs(A.adj-(S.p.adj||0))>.02?`<button class="btn" style="margin-top:12px" data-n="adj" data-v="${A.adj}">Ajustar mi plan</button>`:''}`}
+ <section class="card"><h3>Tu gasto real</h3>${A.pro?`<p class="s">Tus objetivos los definió tu nutricionista de Koena. Si el peso no se mueve como esperaban, escribile y los ajusta.</p>`:A.need?`<p class="s">Lo que gastás ahora es una estimación por fórmula. Con 14 días completos y 8 pesajes lo mido con tus datos. Vas ${Math.min(14,A.need[0])} y ${Math.min(8,A.need[1])}.</p>`:`<p>Según tu peso, unas ${f(A.real)} kcal por día. Tu plan usa ${f(A.est)}.</p>${Math.abs(A.adj-(S.p.adj||0))>.02?`<button class="btn" style="margin-top:12px" data-n="adj" data-v="${A.adj}">Ajustar mi plan</button>`:''}`}
  <details><summary class="txt">Cómo está armado tu plan</summary><p class="s">${f(Tt.p)} g de proteína (${f(Tt.p/Tt.kg,1)} por kilo) para cuidar el músculo, con un recorte moderado que cae un poco más los días de descanso. La grasa abdominal no se elige: baja con la total, por eso seguimos la cintura. Fuentes: <a class="txt" href="https://pubmed.ncbi.nlm.nih.gov/25014731/">proteína al bajar de peso</a>, <a class="txt" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8471721/">bajar grasa entrenando fuerza</a>. La app orienta y no reemplaza la consulta médica.</p></details></section>`},
 coach(){const AV=HOST()?.avisos()||[];return`<header class="hd"><button data-a="tab" data-v="home" aria-label="Volver" style="flex:none">${ic('l')}</button><h1>Entrenador</h1></header><div class="av">${AV.map(a=>`<p>${h(a)}</p>`).join('')}</div>`+`<div class="chat" style="padding-bottom:76px">${S.sample===null?'<p>Acá aparecen los avisos según lo que entrenás y comés. El chat con IA todavía no está activado en esta versión.</p>':''}${S.chat.length?S.chat.slice(-24).map(m=>m.r=='u'?`<div class="me">${h(m.t)}</div>`:`<div class="ai">${h(m.t)}${m.z?`<span class="hz">${h(m.z)}</span>`:''}${m.a?m.ok?`<span class="hz">Aplicado: ${h(HOST().accT(m.a).toLowerCase())}</span>`:`<button class="btn g" style="display:block;margin-top:12px" data-n="gym" data-v="${S.chat.indexOf(m)}">${h(HOST().accT(m.a))}</button>`:''}</div>`).join(''):S.sample===null?'':`<h2 style="max-width:18ch">Contame qué comiste, cómo entrenaste o qué necesitás</h2>`}${S.busy=='chat'?'<div class="ai s">Mirando tus datos…</div>':S.sample===null?'':`<div class="chips">${['¿Cómo vengo?','Tengo hambre, ¿qué como?','Hoy tengo 45 minutos para entrenar','Hoy no entreno','Cambiame la cena'].map(q=>`<button class="chip" data-n="dic" data-v="${q}">${q}</button>`).join('')}</div>`}
  ${(S.p.mem||[]).length?`<details><summary class="txt">Lo que sé de vos</summary><div class="list">${S.p.mem.map((m,i)=>`<div class="row"><span class="x" style="padding-block:10px">${h(m)}</span><button data-n="olv" data-v="${i}" aria-label="Olvidar" style="width:44px">${ic('x')}</button></div>`).join('')}</div></details>`:''}${S.chat.length&&!S.busy?'<button class="txt" style="justify-self:start" data-n="limpiar">Borrar conversación</button>':''}</div>
@@ -800,7 +908,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.p&&visi
 
 
 /* ---------- arranque ---------- */
-async function boot(d){d=d||{};
+async function boot(d){d=d||{};if(window.KG){S.mode='demo';S.sample=null;return} // en el portal de gestión solo calcula, no guarda
  const local=()=>{S.real=()=>{S.mode='local';S.p=LS.g('profile');S.days=LS.g('days')||{};S.chat=LS.g('chat')?.m||[];draw()};if(S.mode!='demo')S.real()};
  if(!window.claude?.use){S.sample=null;return local()}
  claude.use('sample').then(async s=>{S.sample=s;S.lim=s?await s.limits().catch(()=>null):null;(dlg.open||S.busy||S.ob||S.oye||draw())},()=>{S.sample=null});

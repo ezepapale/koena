@@ -1,7 +1,7 @@
 /* Motor: fechas, plan, tiempos, generador, progresión y metas. Sin pantalla. */
 const p2=n=>String(n).padStart(2,'0'),iso=(d=new Date)=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dt=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c,12)},shift=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},monday=s=>shift(s,-((dt(s).getDay()+6)%7)),dif=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(n)?n:0},cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0),fmt=(v,d=0)=>(+v||0).toLocaleString('es-AR',{maximumFractionDigits:d}),mmss=s=>{s=Math.max(0,s);return(s/60|0)+':'+p2(Math.floor(s%60))};
-const DOW=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],KIND={funcional:'Funcional',fuerza:'Fuerza',hibrido:'Fuerza + funcional',tenis:'Tenis',descanso:'Descanso'};
+const DOW=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],KIND={funcional:'Funcional',fuerza:'Fuerza',hibrido:'Fuerza + funcional',tenis:'Tenis',deporte:'Fuerza para tu deporte',pilates:'Pilates',cancha:'Deporte',descanso:'Descanso'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const nomb=i=>i.n||E[i.e]?.n||'Ejercicio',ex=i=>E[i.e]||{id:'',n:nomb(i),p:'',g:'',d:'',c:0,i:0,t:''};
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0},rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -19,8 +19,8 @@ const timed=b=>['tab','int','emom'].includes(b.f);
 function step(b,k){const X=b.x||[];if(b.f=='amrap')return b.i;if(b.f=='rounds')return k<b.n?[...b.i,...X]:null;if(b.f=='ladder')return k<b.r.length?[...b.i.map(i=>({...i,r:String(b.r[k])})),...X]:null;if(b.f=='asc')return b.i.map(i=>({...i,r:String(b.r+k)}));if(b.f=='pyr')return k<b.i.length?b.i.slice(0,k+1).reverse().map(i=>({...i,r:String(b.r)})):null;return null}
 function dur(b){if(timed(b))return sum(segs(b),s=>s.d);if(b.min&&b.f!='tenis')return b.min*60;if(b.f=='tenis')return b.min*60;if(b.f=='str')return sum(b.i,i=>i.s*(42+i.d)-i.d+60);let t=0;for(let k=0;k<40;k++){const s=step(b,k);if(!s)break;t+=stepSec(s)}return b.cap?Math.min(t,b.cap*60):t}
 const mins=b=>Math.max(1,Math.round(dur(b)/60)),total=r=>Math.round((sum(r.b,dur)+Math.max(0,r.b.length-1)*100)/60);
-function head(b){switch(b.f){case'amrap':return'AMRAP '+b.min+'′';case'tab':return'Tabata';case'emom':return'EMOM ×'+b.n;case'int':return(b.d?b.w+'″ × '+b.d+'″':b.w+'″ por estación')+(b.min?', '+b.min+'′':b.n>1?', '+b.n+' vueltas':'');case'rounds':return b.n==1?'Una vez':b.n+' rondas';case'ladder':return b.r.length>5?b.r[0]+' a '+b.r.at(-1):b.r.join('-');case'asc':return b.r+' +1, '+b.min+'′';case'pyr':return'Acumulativo de a '+b.r;case'str':return'Fuerza';case'tenis':return'Tenis';}}
-function expl(b){switch(b.f){case'amrap':return`Todas las rondas que puedas en ${b.min} minutos.`;case'tab':return'20 segundos a fondo y 10 de pausa. Va pasando solo.';case'emom':return'Arrancás un ejercicio al empezar cada minuto. Lo que sobra es descanso.';case'int':return b.d?`${b.w} segundos de trabajo y ${b.d} de pausa. Va pasando solo.`:`${b.w} segundos por estación, sin pausa entre ellas.`;case'rounds':return b.n==1?'De corrido, a buen ritmo.':`${b.n} rondas completas, sin apuro en la técnica.`;case'ladder':return`Repeticiones de cada ejercicio: ${b.r.join(', ')}.`+(b.cap?` Tope de ${b.cap} minutos.`:'')+(b.x?` En cada vuelta sumás ${b.x.map(i=>i.r+' '+nomb(i).toLowerCase()).join(' y ')}.`:'');case'asc':return`Empezás con ${b.r} de cada uno y sumás una repetición por vuelta, ${b.min} minutos.`;case'pyr':return`Hacés el 1; después 2 y 1; después 3, 2 y 1, y así. Siempre ${b.r} repeticiones.`+(b.cap?` Tope de ${b.cap} minutos.`:'');case'str':return'Serie por serie, con descanso automático.';case'tenis':return'Dejalo corriendo o cargá los minutos al terminar.';}}
+function head(b){switch(b.f){case'amrap':return b.i.length==1?b.min+' minutos seguidos':'AMRAP '+b.min+'′';case'tab':return'Tabata';case'emom':return'EMOM ×'+b.n;case'int':return(b.d?b.w+'″ × '+b.d+'″':b.w+'″ por estación')+(b.min?', '+b.min+'′':b.n>1?', '+b.n+' vueltas':'');case'rounds':return b.n==1?'Una vez':b.n+' rondas';case'ladder':return b.r.length>5?b.r[0]+' a '+b.r.at(-1):b.r.join('-');case'asc':return b.r+' +1, '+b.min+'′';case'pyr':return'Acumulativo de a '+b.r;case'str':return'Fuerza';case'tenis':return b.n||'Tenis';}}
+function expl(b){switch(b.f){case'amrap':return b.i.length==1?`Sostené un ritmo parejo durante ${b.min} minutos.`:`Todas las rondas que puedas en ${b.min} minutos.`;case'tab':return'20 segundos a fondo y 10 de pausa. Va pasando solo.';case'emom':return'Arrancás un ejercicio al empezar cada minuto. Lo que sobra es descanso.';case'int':return b.d?`${b.w} segundos de trabajo y ${b.d} de pausa. Va pasando solo.`:`${b.w} segundos por estación, sin pausa entre ellas.`;case'rounds':return b.n==1?'De corrido, a buen ritmo.':`${b.n} rondas completas, sin apuro en la técnica.`;case'ladder':return`Repeticiones de cada ejercicio: ${b.r.join(', ')}.`+(b.cap?` Tope de ${b.cap} minutos.`:'')+(b.x?` En cada vuelta sumás ${b.x.map(i=>i.r+' '+nomb(i).toLowerCase()).join(' y ')}.`:'');case'asc':return`Empezás con ${b.r} de cada uno y sumás una repetición por vuelta, ${b.min} minutos.`;case'pyr':return`Hacés el 1; después 2 y 1; después 3, 2 y 1, y así. Siempre ${b.r} repeticiones.`+(b.cap?` Tope de ${b.cap} minutos.`:'');case'str':return'Serie por serie, con descanso automático.';case'tenis':return'Dejalo corriendo o cargá los minutos al terminar.';}}
 
 /* ---- bloques que agrega la app ---- */
 const MOV={l:'Movilidad',f:'int',w:30,d:0,n:2,app:1,i:I('movcad,movhom,pisocielo,estrot')},CALMA={l:'Vuelta a la calma',f:'int',w:45,d:0,n:2,app:1,i:I('estira,movcad,movhom')};
@@ -30,7 +30,7 @@ const S1=(e,s,r,d)=>({e,s,lo:r[0],hi:r[1],d,r:s+' × '+(r[0]==r[1]?r[0]:r[0]+'-'
 /* ---- generador: la lógica de las pizarras ----
    calor corto → A a completar → B core o cadencia → C AMRAP → D final corto e intenso.
    Balancea patrones, no repite en el día, evita lo último que hiciste y baja impacto si mañana hay tenis. */
-const POOL=o=>Object.values(E).filter(e=>!['pausa','movcad','movhom','estira','sombra','tenis','milswing','rodsw','pjjj','ssesc','squatgem','pushsq'].includes(e.id)&&(e.q=='-'||o.eq.includes(e.q))&&!['bench','incline','thrust','bulgara','pulldown'].includes(e.id));
+const POOL=o=>Object.values(E).filter(e=>!NOE.includes(e.id)&&e.g!='Pilates'&&!['remoerg','bicifija','eliptico','prensa','cuadri','isquio','abduct','remosent','facepull','triceps','aperturas','pallof','copen','marcha','trote','tirofut','tirobasq','bote','hockeypase','toques','sombrapad','sillas','pushpared','pausa','movcad','movhom','estira','sombra','tenis','milswing','rodsw','pjjj','ssesc','squatgem','pushsq'].includes(e.id)&&(e.q=='-'||o.eq.includes(e.q))&&!['bench','incline','thrust','bulgara','pulldown'].includes(e.id));
 function gen(o){const R=rng(o.seed),used=new Set,pool=POOL(o),foco=o.foco||'completo',max=o.suave?1:2;
  const pick=(p,f=()=>1)=>{let c=pool.filter(e=>p.includes(e.p)&&!used.has(e.id)&&e.i<=max&&f(e));if(!c.length)c=pool.filter(e=>p.includes(e.p)&&e.i<=max&&!used.has(e.id));if(!c.length)c=pool.filter(e=>!used.has(e.id)&&e.i<=max&&f(e));if(!c.length)c=pool.filter(e=>!used.has(e.id));const w=c.map(e=>(o.evitar?.has(e.id)?.25:1)*(o.suave&&(e.p=='lu'||e.i)?.45:1));let x=R()*sum(w,v=>v),i=0;while(i<c.length-1&&(x-=w[i])>0)i++;used.add(c[i].id);return c[i]};
  const one=a=>a[Math.floor(R()*a.length)],up=foco=='superior',lo=foco=='inferior',co=foco=='core',ca=foco=='cardio';
@@ -71,29 +71,29 @@ function sug(D,id,it){const o=D.perfil.sug?.[id];if(o)return{kg:+o,por:'Ajustado
  if(!it?.hi||!F)return{kg:top,por:'La última vez: '+fmt(top,1)+' kg'};
  const min=Math.min(...hv.map(s=>s.r));if(hv.length>=Math.min(2,it.s)&&min>=it.hi&&(l.rpe||7)<=9)return{kg:top?top+(big?5:2.5):0,por:top?'Completaste todo la última vez: subí '+(big?5:2.5)+' kg':'La última vez completaste todo',up:1};
  if(min<it.lo-1&&top)return{kg:Math.max(0,Math.round(top*.95/2.5)*2.5),por:'Bajá un poco y recuperá la técnica'};return{kg:top,por:'Repetí '+fmt(top,1)+' kg y buscá '+it.hi+' repeticiones',}}
-const MET={funcional:7,fuerza:5,hibrido:6,tenis:7,caminata:3.5,correr:9,futbol:7,bici:7,natacion:7,padel:6,otro:5};
+const MET={deporte:6,pilates:3.5,cancha:7,voley:5,hockey:8,basquet:7,running:9,ciclismo:7.5,boxeo:8,yoga:3,funcional:7,fuerza:5,hibrido:6,tenis:7,caminata:3.5,correr:9,futbol:7,bici:7,natacion:7,padel:6,otro:5};
 /* actividades sueltas que se anotan al terminar: nombre y minutos sugeridos */
-const ACT={caminata:['Caminata',45],correr:['Correr',30],futbol:['Fútbol',60],bici:['Bicicleta',45],natacion:['Natación',40],padel:['Pádel',60],otro:['Otra actividad',45]};
+const ACT={caminata:['Caminata',45],correr:['Correr',30],futbol:['Fútbol',60],bici:['Bicicleta',45],natacion:['Natación',40],padel:['Pádel',60],voley:['Vóley',90],hockey:['Hockey',70],basquet:['Básquet',60],pilates:['Pilates',50],yoga:['Yoga',60],boxeo:['Boxeo',60],otro:['Otra actividad',45]};
 const peso=D=>(typeof window!='undefined'&&window.RZ?.listo?.()&&RZ.kg())||+D.perfil.kg||80; // el peso se registra en el módulo de nutrición
 const kcalSes=(D,k,min)=>Math.round(MET[k]*peso(D)*min/60*.95);
 
 /* ---- plan ---- */
-const kindOf=(D,d)=>D.dias[d]?.pl?.k||D.perfil.wk[dt(d).getDay()]||'descanso',done=(D,d)=>D.ses.filter(s=>s.date==d);
+const pro=(D,d)=>D.plan?.dias?.[D.dias[d]?.pl?.w??dt(d).getDay()],kindOf=(D,d)=>D.dias[d]?.pl?.k||(D.plan?pro(D,d)?.k||'descanso':D.perfil.wk[dt(d).getDay()]||'descanso'),done=(D,d)=>D.ses.filter(s=>s.date==d);
 const imp=r=>sum(r.b,b=>sum(b.i,i=>ex(i).i+(ex(i).p=='lu'?1:0)));
-const lib=D=>[...D.rut,...B];
-function plan(D,d){const P=D.dias[d]?.pl||{},k=kindOf(D,d),sv=P.f||D.dias[d]?.feel,wk=Math.floor(dif(monday(D.perfil.ini||d),d)/7),des=wk>=0&&wk%4==3,ten=kindOf(D,shift(d,1))=='tenis';let r;
+const lib=D=>D.plan?.ok?[...D.rut,...B].filter(r=>r.b.every(b=>[...b.i,...(b.x||[])].every(i=>D.plan.ok.includes(i.e)))):[...D.rut,...B];
+function plan(D,d){const P=D.dias[d]?.pl||{},k=kindOf(D,d),sv=P.f||D.dias[d]?.feel,wk=Math.floor(dif(monday(D.perfil.ini||d),d)/7),des=wk>=0&&wk%4==3,ten=['tenis','cancha'].includes(kindOf(D,shift(d,1)));let r;
  if(k=='descanso')return{k,t:'Descanso',src:'Recuperación',b:[]};
- if(P.r)r=clone(P.r);else if(k=='tenis')r=TEN(D.perfil.ten||60);
+ const PR=!P.r&&D.plan&&pro(D,d);if(P.r)r=clone(P.r);else if(PR&&PR.k==k){r=clone(PR.r);if(des)for(const b of r.b)if(b.f=='str')for(const i of b.i){i.s=Math.max(2,i.s-1);i.r=i.s+' × '+(i.lo==i.hi?i.lo:i.lo+'-'+i.hi)}}else if(k=='tenis')r=TEN(D.perfil.ten||60);
  else if(k=='funcional'){const c=id=>D.ses.filter(s=>s.rid==id&&s.date<d).length;r=clone(P.id&&lib(D).find(x=>x.id==P.id)||[...lib(D)].sort((a,b)=>c(a.id)-c(b.id)||(ten?imp(a)-imp(b):0)||(hash(a.id+D.perfil.ini)-hash(b.id+D.perfil.ini)))[0])}
- else{r=fuerza(k,des);if(k=='hibrido'){const g=gen({seed:hash(d+'h'),min:45,foco:'completo',eq:D.perfil.eq,evitar:ult(D)});const c=g.b.find(b=>b.l=='C');c.min=10;c.l='Funcional';r.b.push(c)}}
- r.k=k;if(k!='tenis'&&!r.b[0].app)r=wrap(r);if(P.sin)r.b=r.b.filter(b=>!b.app);
- if(sv=='cansado'&&k!='tenis'){r.aj='Bajé el volumen porque llegás cansado.';for(const b of r.b){if(b.app)continue;if(b.f=='amrap')b.min=Math.max(5,Math.round(b.min*.75));if(b.f=='str')for(const i of b.i){i.s=Math.max(2,i.s-1);i.r=i.s+' × '+i.lo+'-'+i.hi}if(b.f=='rounds'&&b.n>2)b.n--;if(b.f=='int'&&b.n>2)b.n--;if(b.cap)b.cap=Math.round(b.cap*.8)}}
+ else{r=fuerza(['fuerza','hibrido'].includes(k)?k:'fuerza',des);if(k=='hibrido'){const g=gen({seed:hash(d+'h'),min:45,foco:'completo',eq:D.perfil.eq,evitar:ult(D)});const c=g.b.find(b=>b.l=='C');c.min=10;c.l='Funcional';r.b.push(c)}}
+ r.k=k;if(!['tenis','cancha'].includes(k)&&!r.b[0].app)r=wrap(r);if(P.sin)r.b=r.b.filter(b=>!b.app);
+ if(sv=='cansado'&&!['tenis','cancha'].includes(k)){r.aj='Bajé el volumen porque llegás cansado.';for(const b of r.b){if(b.app)continue;if(b.f=='amrap')b.min=Math.max(5,Math.round(b.min*.75));if(b.f=='str')for(const i of b.i){i.s=Math.max(2,i.s-1);i.r=i.s+' × '+i.lo+'-'+i.hi}if(b.f=='rounds'&&b.n>2)b.n--;if(b.f=='int'&&b.n>2)b.n--;if(b.cap)b.cap=Math.round(b.cap*.8)}}
  r.des=des;return r}
 const ult=D=>{const s=D.ses.at(-1),o=new Set;for(const x of D.ses.slice(-2))for(const e of x.ej||[])o.add(e);return o};
 
 /* ---- avisos ---- */
 const semana=(D,d)=>{const m=monday(d);return D.ses.filter(s=>s.date>=m&&s.date<=shift(m,6))},dias=ss=>new Set(ss.map(s=>s.date)).size;
-const planif=D=>D.perfil.wk.filter(k=>k!='descanso').length;
+const planif=D=>D.plan?Object.keys(D.plan.dias).length:D.perfil.wk.filter(k=>k!='descanso').length;
 function avisos(D,d){const A=[],S=D.ses,w=semana(D,d),hoy=(dt(d).getDay()+6)%7,m=monday(d),P=planif(D);if(!S.length)return['Hoy es tu primera sesión. Anotá los pesos aunque sean livianos: con eso ajusto la próxima.'];
  let deb=0;for(let i=0;i<hoy;i++){const x=shift(m,i);if(x>=D.perfil.ini&&kindOf(D,x)!='descanso'&&!done(D,x).length)deb++}
  if(deb>1)A.push(`Quedaron ${deb} sesiones sin hacer esta semana. No las acumules: hacé la de hoy y seguí.`);

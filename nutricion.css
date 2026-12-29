@@ -123,3 +123,7 @@
 @media(min-width:900px){.rz .ask{bottom:0;left:104px}.rz .pg{max-width:680px}}
 
 .rz .solo{max-width:560px;margin:auto;padding:calc(48px + var(--top)) 20px 120px;display:grid;gap:18px}
+
+/* identidad KOENA */
+.rz h1,.rz h2,.rz h3,.rz .card>h3,.rz .card .row h3{font-family:Georgia,Gelasio,serif;font-weight:400;font-stretch:100%;letter-spacing:-.04em;line-height:1.08}.rz h1{font-size:40px}.rz h2{font-size:28px}.rz h3,.rz .card>h3,.rz .card .row h3{font-size:24px}.rz .vd h1{font-size:32px}
+.rz .btn{border-radius:30px;font-weight:700;font-stretch:100%}.rz .chip{font-weight:400;color:var(--soft2)}.rz .st b,.rz .mac b{font:400 28px/1.1 Georgia,Gelasio,serif;font-variant-numeric:lining-nums;letter-spacing:-.04em}.rz .ml strong,.rz strong{font-weight:700}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-t="koena">
+<head>
+<meta charset="utf-8"><title>Koena, versión de prueba</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#FAF9F4">
+<meta name="description" content="Probá la app de Koena como socio y como administrador, con datos inventados"><meta property="og:title" content="Koena, versión de prueba"><meta property="og:image" content="app/thumb.png">
+<link rel="icon" href="app/icon-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gelasio:ital@0;1&display=swap"><link rel="stylesheet" href="app/marca.css">
+<style>
+body{background:linear-gradient(120deg,#E6EFE6,#F7F6EC) fixed}main{max-width:920px;margin:auto;padding:40px 22px 80px;display:grid;gap:44px}
+header{display:grid;gap:18px;justify-items:start}.lg{display:flex;align-items:center;gap:12px}.lg img{width:54px;border-radius:14px}.lg b{font:400 34px/1 Georgia,Gelasio,serif;letter-spacing:-.04em}h1{font-size:clamp(40px,8vw,64px)}header p{font-size:18px;max-width:54ch}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}.ac{background:var(--bg);border-radius:30px;padding:26px;display:grid;gap:18px;align-content:start}.ac.o{background:var(--lima);color:var(--on)}.ac.o em{color:#D4E6CB}.ac.o .go{background:#C6EADA;color:#19372E}a.go{text-decoration:none}
+dl{margin:0;display:grid;gap:10px}dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:10px;flex-wrap:wrap}dd{margin:0;font-weight:700;user-select:all;-webkit-user-select:all}
+section{display:grid;gap:18px}ol{margin:0;padding-left:24px;display:grid;gap:12px;max-width:66ch}li::marker{color:var(--sal)}.no{border-top:1px solid var(--edge);padding-top:26px;color:var(--soft2);max-width:66ch;display:grid;gap:14px;justify-items:start}#ok{font-weight:700}
+</style>
+</head>
+<body><main>
+<header><div class="lg"><img src="app/icon-192.png" alt=""><b>Koena</b></div><h1>Probá la app <em>por dentro.</em></h1><p>Es la app de entrenamiento y nutrición a distancia, con personas inventadas. Tocá todo lo que quieras: nada de lo que hagas acá llega a los socios reales.</p></header>
+<div class="dos">
+<article class="ac"><h2>Como <em>socio</em></h2><p>Martín ya tiene su plan aprobado y tres semanas de entrenamientos.</p><dl><div><dt>Usuario</dt><dd>socio@koena.test</dd></div><div><dt>Contraseña</dt><dd>prueba123</dd></div></dl><a class="go" href="app/#entrar" target="koena-socio">Entrar como socio</a></article>
+<article class="ac o"><h2>Como <em>administrador</em></h2><p>Se ven los socios, los planes para aprobar, los mensajes y las cuotas.</p><dl><div><dt>Usuario</dt><dd>admin@koena.test</dd></div><div><dt>Contraseña</dt><dd>prueba123</dd></div></dl><a class="go" href="app/gestion/#entrar" target="koena-admin">Entrar como administrador</a></article>
+</div>
+<section><h2>Qué <em>probar</em></h2><ol>
+<li><b>El entrenamiento.</b> Como socio, tocá Empezar: el cronómetro lleva la sesión y muestra cada movimiento.</li>
+<li><b>El deporte.</b> En Entrenar, abrí Deportes y elegí fútbol, pádel, hockey o el que quieras.</li>
+<li><b>La nutrición.</b> Anotá una comida o cambiá un plato por otro.</li>
+<li><b>Aprobar un plan.</b> Como administrador, abrí a Ana: contestó el cuestionario y su plan espera revisión. Cambiá un ejercicio y aprobá las dos partes.</li>
+<li><b>Quién está faltando.</b> Diego lleva días sin entrenar y mandó un mensaje. Contestale.</li>
+<li><b>El recorrido completo.</b> En la app del socio, cerrá sesión desde Perfil y registrate con un email inventado. Después aprobá la cuenta y el plan desde el administrador, y volvé a mirar.</li>
+</ol></section>
+<div class="no"><p>La prueba se guarda solo en este navegador. Para ver cómo lo que hace el administrador le llega al socio, usá las dos pantallas en el mismo dispositivo. No pongas datos ni contraseñas reales.</p><button class="b2" id="re" style="width:auto">Reiniciar la prueba</button><p id="ok" role="status"></p></div>
+</main><script>document.getElementById('re').onclick=()=>{for(const k of Object.keys(localStorage))if(k.startsWith('kpb'))localStorage.removeItem(k);document.getElementById('ok').textContent='Listo, volvió al punto de partida. Cerrá las pestañas de la prueba que tengas abiertas y entrá de nuevo.'}</script></body></html>

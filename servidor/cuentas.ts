@@ -14,9 +14,8 @@ const txt = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
 const mail = (v: unknown) => { const e = txt(v, 200).toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) throw new E("Revisá el email."); return e; };
 const nom = (v: unknown) => { const n = txt(v, 80); if (n.length < 2) throw new E("Falta el nombre."); return n; };
 const uid = (v: unknown) => { const s = String(v ?? ""); if (!/^[0-9a-f-]{36}$/i.test(s)) throw new E("Socio inválido."); return s; };
-function clave(v: unknown, email = "") {
-  const c = String(v ?? ""); if (c.length < 8) throw new E("La contraseña necesita al menos 8 caracteres."); if (c.length > 72) throw new E("La contraseña es demasiado larga.");
-  if (/^(\d+|(.)\2+|contrase.a.*|password.*|koena.{0,5})$/i.test(c) || (email && c.toLowerCase() === email.split("@")[0])) throw new E("Esa contraseña es muy fácil de adivinar. Mezclá letras y números.");
+function clave(v: unknown) {
+  const c = String(v ?? ""); if (c.length < 6) throw new E("La contraseña necesita al menos 6 caracteres."); if (c.length > 72) throw new E("La contraseña es demasiado larga.");
   return c;
 }
 // temporal legible, sin letras que se confundan: 12 caracteres al azar
@@ -29,10 +28,10 @@ async function limite(req: Request, que: string, max: number, min: number) {
 async function crear(email: string, password: string, nombre: string, telefono: string, acepto: boolean) {
   const r = await call("/auth/v1/admin/users", "POST", { email, password, email_confirm: true, user_metadata: { nombre, telefono, acepto: acepto ? "si" : "no" } });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { if (r.status === 422 && /exist|registered/i.test(JSON.stringify(j))) throw new E("Ese email ya tiene cuenta. Ingresá o pedí una contraseña nueva.", 409); if (/weak|password/i.test(JSON.stringify(j))) throw new E("Esa contraseña es muy débil. Probá con otra."); console.error("crear", r.status, j); throw new E("No se pudo crear la cuenta. Probá de nuevo.", 500); }
+  if (!r.ok) { if (r.status === 422 && /exist|registered/i.test(JSON.stringify(j))) throw new E("Ese email ya tiene cuenta. Ingresá o pedí una contraseña nueva.", 409); if (/weak|password/i.test(JSON.stringify(j))) throw new E("La contraseña necesita al menos 6 caracteres."); console.error("crear", r.status, j); throw new E("No se pudo crear la cuenta. Probá de nuevo.", 500); }
   return j.id as string;
 }
-async function poner(id: string, password: string) { const r = await call("/auth/v1/admin/users/" + id, "PUT", { password }); if (!r.ok) { const t = await r.text(); console.error("poner", r.status, t); throw new E(/weak/i.test(t) ? "Esa contraseña es muy débil. Probá con otra." : "No se pudo cambiar la contraseña.", 400); } }
+async function poner(id: string, password: string) { const r = await call("/auth/v1/admin/users/" + id, "PUT", { password }); if (!r.ok) { const t = await r.text(); console.error("poner", r.status, t); throw new E(/weak/i.test(t) ? "La contraseña necesita al menos 6 caracteres." : "No se pudo cambiar la contraseña.", 400); } }
 async function yo(req: Request) {
   const t = (req.headers.get("authorization") ?? "").replace(/^Bearer /i, ""); if (!t) throw new E("Ingresá de nuevo.", 401);
   const r = await call("/auth/v1/user", "GET", undefined, ANON, t); if (!r.ok) throw new E("Ingresá de nuevo.", 401);
@@ -43,13 +42,13 @@ async function otro(id: string, a: { id: string }) { if (id === a.id) throw new 
 
 const ACC: Record<string, (req: Request, b: Record<string, unknown>) => Promise<unknown>> = {
   async registro(req, b) {
-    const e = mail(b.email), n = nom(b.nombre), c = clave(b.clave, e); if (b.acepto !== true) throw new E("Falta aceptar cómo se usan tus datos.");
+    const e = mail(b.email), n = nom(b.nombre), c = clave(b.clave); if (b.acepto !== true) throw new E("Falta aceptar cómo se usan tus datos.");
     await limite(req, "alta", 25, 60); await crear(e, c, n, txt(b.telefono, 30), true); return { ok: true };
   },
   // misma respuesta exista o no la cuenta, para no revelar quién es socio
   async olvide(req, b) { const e = mail(b.email); await limite(req, "olvide", 6, 60); await rpc("srv_pide", { p_email: e }); return { ok: true }; },
   async miclave(req, b) {
-    const s = await yo(req), n = clave(b.nueva, s.email); if (n === b.actual) throw new E("Elegí una contraseña distinta de la actual."); await limite(req, "clave:" + s.id, 8, 30);
+    const s = await yo(req), n = clave(b.nueva); if (n === b.actual) throw new E("Elegí una contraseña distinta de la actual."); await limite(req, "clave:" + s.id, 8, 30);
     const r = await call("/auth/v1/token?grant_type=password", "POST", { email: s.email, password: String(b.actual ?? "") }, ANON); if (!r.ok) throw new E("La contraseña actual no coincide.");
     await poner(s.id, n); await rpc("srv_cerrar_sesiones", { p_id: s.id }); await rpc("srv_marcar", { p_id: s.id, p: { debe_cambiar: false, limpia: 1 } }); return { ok: true };
   },

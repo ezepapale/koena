@@ -141,3 +141,7 @@ tempeh|Tempeh|die|250|g||tempeh|tempeh|x{99}
 cafe|Café molido|alm|250|g||cafe molido 250|caf[eé].*molido|c[aá]psul|instant|filtro|soluble|cafeter
 yerba|Yerba mate|alm|500|g||yerba mate 500|yerba|saquito|cocido|mate listo|gaseosa|yerbera
 panrall|Pan rallado|alm|500|g||pan rallado|(pan rallado|rebozador)|queso|tacc|gluten
+aguacoco|Agua de coco|alm|1000|ml||agua de coco|agua.*coco|jab|shampoo|crema
+barracer|Barras de cereal|alm|1|u||barra de cereal|barr.*cereal|pack|caja|x 6|x 12|x 5|x 3
+ddl|Dulce de leche|alm|400|g||dulce de leche|dulce de leche|alfaj|galle|helad|torta|bomb|choco|yog|postre
+datiles|Dátiles|die|250|g||datiles|d[aá]til|barra|galle|snack|choco

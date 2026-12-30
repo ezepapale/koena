@@ -1,19 +1,19 @@
 # id|nombre|góndola|envase en g, ml o unidades (0 = suelto por kilo)|unidad|gramos por unidad si se vende suelto por unidad|búsqueda|incluye|excluye
 pechuga|Pechuga o suprema de pollo|car|0|g||suprema de pollo|(pechuga|suprema)|milanes|rebozad|crocant|rellen|cocid|fiambre|perro|gato|deshidrat|pat[eé]|medall|horne|pavo|ahumad
 muslo|Pata y muslo de pollo|car|0|g||pata muslo pollo|(muslo|pata)|rebozad|cerdo|perro|gato|marinad|adobad|deshues
-lomo|Lomo|car|0|g||bife de lomo|\blomo\b|cerdo|ahumad|bola|atun|at[uú]n|embuch|perro|merluza|caballa|conserva
-vacio|Vacío|car|0|g||vacio|vac[ií]o|cerdo|envas|bolsa|termo|pollo|aspir|adobad
+lomo|Lomo|car|0|g||lomo novillo|^(bife de )?lomo|cerdo|ahumad|bola|atun|at[uú]n|embuch|perro|merluza|caballa|conserva
+vacio|Vacío|car|0|g||vacio|^vac[ií]o|cerdo|envas|bolsa|termo|pollo|aspir|adobad
 picada|Carne picada magra|car|0|g||carne picada|picada|salame|fiambre|perro|gato|pollo|cerdo|copet|comun|común
 cuadril|Cuadril|car|0|g||cuadril|cuadril|colita|perro|tapa
-peceto|Peceto|car|0|g||peceto|peceto|cocid|fiambre|vitel|ahumad|cerdo
+peceto|Peceto|car|0|g||peceto|peceto|cocid|fiambre|vitel|ahumad|cerdo|milanes
 osobuco|Osobuco|car|0|g||osobuco|osobuco|perro|cocid
-nalga|Nalga para milanesas|car|0|g||nalga|nalga|cerdo|rebozad|empan|tapa|congel
+nalga|Nalga para milanesas|car|0|g||nalga|nalga|cerdo|rebozad|empan|tapa|congel|picad
 bola|Bola de lomo|car|0|g||bola de lomo|bola de lomo|cerdo|perro
 bondiola|Bondiola de cerdo|car|0|g||bondiola de cerdo|bondiola|fiambre|feta|ahumad|curad|cocid|estacionad|desmech|salaz
-matambrito|Matambrito de cerdo|car|0|g||matambre de cerdo|matambr|arrollad|cocid|fiambre|feta|relleno|vacun|noville|terner
+matambrito|Matambrito de cerdo|car|0|g||matambrito de cerdo|matambr.*cerdo|arrollad|cocid|fiambre|feta|relleno|pizza
 solomillo|Solomillo de cerdo|car|0|g||solomillo de cerdo|(solomillo|lomo).*cerdo|cerdo.*solomillo|ahumad|pavo|cocid|feta
 carre|Carré de cerdo|car|0|g||carre de cerdo|(carr[eé]|costeleta|chuleta).*cerdo|ahumad|cocid
-pavo|Pechuga de pavo|car|0|g||pechuga de pavo|pavo|fiambre|feta|cocid|perro|gato|ahumad|pate|sandwich|navide|medall
+pavo|Pechuga de pavo|car|0|g||pechuga de pavo|pavo|fiambre|feta|cocid|perro|gato|ahumad|pate|sandwich|navide|medall|\bfet\b|campo austral
 merluza|Filet de merluza|car|0|g||filet de merluza|merluza|rebozad|empan|milanes|crocant|medall|bast|hamburg|formita|lata|perro|gato|romana|provenzal
 trucha|Trucha|car|0|g||trucha|trucha|ahumad|lata|pate
 langostinos|Langostinos pelados|car|400|g||langostino pelado|(langostin|camar[oó]n)|rebozad|empan|snack|lata|sabor
@@ -22,19 +22,19 @@ atun|Atún al natural|alm|1|lata|170|atun al natural|at[uú]n.*natural|natural.*
 sardinas|Sardinas en lata|alm|1|lata|125|sardinas|sardina|perro|gato
 jamon|Jamón cocido magro|lac|200|g||jamon cocido feteado|jam[oó]n cocido|crudo|pan |sorrent|paleta|pizza|sandw|sabor|papas|empan
 lomoah|Lomo de cerdo ahumado|lac|150|g||lomo ahumado|lomo.*(ahumad|cerdo|cocid)|papas|atun|sabor
-huevos|Huevos|lac|12|u||huevos docena|huevo|chocolate|pascua|codorniz|kinder|liquid|fideo|sorpresa|plast|fuente|relleno|mayones|candy
+huevos|Huevos|lac|12|u||huevos|huevo|chocolate|pascua|codorniz|kinder|liquid|fideo|sorpresa|plast|fuente|relleno|mayones|candy
 yogur|Yogur natural|lac|190|g||yogur natural|yogu?r+t?.*natural|natural.*yogu|griego|bebible|frutilla|vainilla|gato|vegetal|coco
 yogurg|Yogur griego natural|lac|160|g||yogur griego natural|griego|frutos|frutill|vainilla|durazno|maracuy|ar[aá]ndan|coco|miel|granola|queso|helad
-skyr|Skyr natural|lac|160|g||yogur skyr|skyr|frut|vaini|ar[aá]nd|coco|durazn|banana
+skyr|Skyr natural|lac|160|g||skyr|skyr|frut|vaini|ar[aá]nd|coco|durazn|banana
 yogurb|Yogur bebible descremado|lac|900|ml||yogur bebible descremado|bebible|ni[ñn]o|sachet x 120|actimel|100 g|185
 yogursl|Yogur sin lactosa|lac|190|g||yogur sin lactosa|yogu?r.*(lactosa|deslactos)|bebible|vegetal
 yogurcoco|Yogur vegetal de coco|lac|160|g||yogur vegetal coco|(vegetal|coco|crudda|felices)|leche|agua|aceite|rallad|bebida|galle|helad
 leche|Leche descremada|lac|1000|ml||leche descremada|leche.*descremada|polvo|chocolat|lactosa|deslact|ni[ñn]|infantil|proteina|bebida
 lechesl|Leche descremada sin lactosa|lac|1000|ml||leche descremada zero lactosa|leche.*(lactosa|deslact)|polvo|chocolat|infantil
-kefir|Kéfir natural|lac|500|ml||kefir|k[eé]fir|frut|ar[aá]nd|vaini
+kefir|Kéfir natural|lac|500|ml||kefir|k[eé]fir|x{99}
 bsoja|Bebida de soja sin azúcar|alm|1000|ml||bebida soja sin azucar|(soja|ades)|salsa|aceite|milanes|manzana|naranja|frut|jugo|200 ?ml|chocol
 balm|Bebida de almendras sin azúcar|alm|1000|ml||bebida almendra sin azucar|(almendra)|chocol|turr|galle|barra|tostad|pelad|jab|crema|coco|harina
-ricota|Ricota magra|lac|500|g||ricota|ricota|raviol|sorrent|tarta|untable|canel|torta|agnol
+ricota|Ricota magra|lac|500|g||ricota|ricota|raviol|sorrent|tarta|untable|canel|torta|agnol|quiche|menu
 ricotau|Ricota untable light|lac|290|g||ricota untable|ricota.*untable|untable.*ricota|raviol
 cremoso|Queso cremoso|lac|0|g||queso cremoso|cremoso|untable|crema|light|vegan|helad|yog|sin sal|condiment
 untable|Queso untable descremado|lac|290|g||queso untable descremado|(untable|casancrem|finlandia|crema).*(descremad|light|liviano)|(descremad|light).*(untable)|ricota|salsa|leche
@@ -43,9 +43,9 @@ portsalut|Queso port salut light|lac|0|g||queso port salut light|salut|untable|v
 cottage|Queso cottage|lac|300|g||queso cottage|cottage|x{99}
 feta|Queso feta|lac|200|g||queso feta|\bfeta\b|jam[oó]n|fetead|aceituna rell
 muzza|Muzzarella|lac|0|g||queso muzzarella|(muzz?arella|mozz?arella)|pizza|stick|baston|vegan|empan|bocad|rebozad|rallad
-lentejas|Lentejas secas|alm|400|g||lentejas|lenteja|lata|remojad|guiso|hambur|snack|harina|al natural|cocid|jardinera|350|fideo|300 g
-garbanzos|Garbanzos secos|alm|400|g||garbanzos|garbanzo|lata|remojad|hambur|snack|harina|al natural|cocid|350|hummus|300 g|fideo
-porotosn|Porotos negros secos|alm|400|g||porotos negros|poroto.*negro|lata|remojad|natural|350|cocid
+lentejas|Lentejas secas|alm|400|g||lentejas|lenteja|lata|remojad|guiso|hambur|snack|harina|al natural|cocid|jardinera|350|fideo|300 g|tetra
+garbanzos|Garbanzos secos|alm|400|g||garbanzos|garbanzo|lata|remojad|hambur|snack|harina|al natural|cocid|350|hummus|300 g|fideo|tetra
+porotosn|Porotos negros secos|alm|400|g||porotos negros|poroto.*negro|lata|remojad|natural|350|cocid|sin sal|tetra
 porotosb|Porotos alubia secos|alm|400|g||porotos alubia|poroto.*(alubia|pallar|blanco)|lata|remojad|natural|350|cocid
 soja|Porotos de soja|die|500|g||porotos de soja|(poroto).*soja|brote|salsa|bebida
 habas|Habas|alm|300|g||habas|\bhabas?\b|tostad|frit|snack|salad
@@ -61,52 +61,52 @@ canelones|Canelones de verdura|con|500|g||canelones de verdura|canel[oó]n|seco|
 lasana|Lasaña de carne|con|600|g||lasagna bolognesa|(lasa[gñ]n?a)|masa|tapa|seca|fideo|matarazzo
 polenta|Polenta|alm|500|g||harina de maiz polenta|(polenta|harina de ma[ií]z)|sabor|queso|lista|arepa|pan
 arepa|Harina para arepas|alm|1000|g||harina de maiz precocida arepa|(\bpan\b.*ma[ií]z|arepa|precocida)|x{99}
-quinoa|Quinoa|die|250|g||quinoa|quinoa|galle|barra|hambur|snack|sabor|fideo|harina|arroz|sopa|burguer|pop
+quinoa|Quinoa|die|250|g||quinoa|^(semillas? de )?quinoa|galle|barra|hambur|snack|sabor|fideo|harina|arroz|sopa|burguer|pop
 burgol|Trigo burgol|die|500|g||trigo burgol|burgol|x{99}
 cuscus|Cuscús|alm|500|g||couscous|(cous ?cous|cusc[uú]s)|sabor
 mijo|Mijo pelado|die|500|g||mijo pelado|mijo|p[aá]jaro|ave|canar|galle|snack|barra
 sarraceno|Trigo sarraceno|die|500|g||trigo sarraceno|sarraceno|harina|galle|fideo|snack|tosta|pan
-avena|Avena arrollada|alm|400|g||avena arrollada|avena|galle|barra|bebida|leche|sabor|instant.nea.*(man|frut)|jab|shampoo|crema|perro|salvado
-granola|Granola|alm|350|g||granola|granola|barra|yog|galle|snack
+avena|Avena arrollada|alm|400|g||avena arrollada|^avena|galle|barra|bebida|leche|sabor|instant.nea.*(man|frut)|jab|shampoo|crema|perro|salvado
+granola|Granola|alm|350|g||granola|^granola|barra|yog|galle|snack
 arvejas|Arvejas congeladas|con|400|g||arvejas congeladas|arveja|lata|seca|partid|remojad|jardinera|zanah|tetra
-choclo|Choclo|ver|2|u|260|choclo|choclo|lata|crem|grano|congel|amarill|tarta|empan|sopa|snack
+choclo|Choclo|ver|2|u|260|choclo|^choclo|lata|crem|grano|congel|amarill|tarta|empan|sopa|snack|arveja|arcor|grs|gr\b
 papa|Papa|ver|0|g||papa x kg|\bpapas?\b|frit|pur[eé]|noisette|snack|congel|bast|smile|lisa|corte|ketchup|pay|sabor|noque|kg 5|horno|crema|cookin|mccain|instant
-batata|Batata|ver|0|g||batata|batata|dulce|frit|snack|congel|bast|chip|almibar
-zapallo|Zapallo anco|ver|0|g||zapallo anco|(anco|calabaza|cabutia|zapallo)|congel|almibar|sopa|semilla|pur[eé]|dulce|cubo|bandeja|zapallito
-zapallito|Zucchini o zapallito|ver|0|g||zapallito|(zucchini|zapallito)|congel|tarta|sopa|rellen|milanes
-berenjena|Berenjena|ver|0|g||berenjena|berenjena|escabeche|frasco|milanes|congel
-chauchas|Chauchas|ver|0|g||chaucha|chaucha|lata|congel
-coliflor|Coliflor|ver|1|u|1000|coliflor|coliflor|congel|arroz|pizza
+batata|Batata|ver|0|g||batata|^batata|dulce|frit|snack|congel|bast|chip|almibar
+zapallo|Zapallo anco|ver|0|g||zapallo anco|^(zapallo|anco|calabaza)|congel|almibar|sopa|semilla|pur[eé]|dulce|cubo|bandeja|zapallito
+zapallito|Zucchini o zapallito|ver|0|g||zapallito|^(zucchini|zapallito)|congel|tarta|sopa|rellen|milanes
+berenjena|Berenjena|ver|0|g||berenjena|^berenjena|escabeche|frasco|milanes|congel
+chauchas|Chauchas|ver|0|g||chaucha|^chaucha|lata|congel
+coliflor|Coliflor|ver|1|u|1000|coliflor|^coliflor|congel|arroz|pizza
 repollo|Repollo colorado|ver|1|u|1200|repollo colorado|repollo|blanco|bruselas|bandeja|chucrut
 champis|Champiñones|ver|200|g||champiñones|(champi[gñ])|lata|frasco|sopa|crema|salsa|congel|conserva
-morron|Morrón|ver|0|g||morron rojo|(morr[oó]n|pimiento)|lata|frasco|asad|congel|molid|condiment|conserva|salsa
-cebolla|Cebolla|ver|0|g||cebolla|cebolla|verdeo|frit|deshidrat|polvo|aro|sabor|sopa|congel|crema|snack|morada|escabeche|galle|queso
-zanahoria|Zanahoria|ver|0|g||zanahoria|zanahoria|rallad|jugo|arveja|baby|congel|torta|lata|sopa|limp
-tomate|Tomate|ver|0|g||tomate redondo|tomate|salsa|pur[eé]|lata|triturad|cubete|extracto|ketchup|seco|cherry|perita en|sopa|pelad|jugo|sabor|tetra
-lechuga|Lechuga|ver|1|u|350|lechuga|lechuga|snack|crema|bandeja|mix|ensalad
-rucula|Rúcula|ver|1|atado|120|rucula|r[uú]cula|pizza|sorrent|queso|pesto
-espinaca|Espinaca|ver|1|atado|450|espinaca|espinaca|congel|raviol|tarta|canel|fideo|pasta|sorrent|empan|medall|crema|bocad
+morron|Morrón|ver|0|g||morron rojo|^(morr[oó]n|pimiento)|lata|frasco|asad|congel|molid|condiment|conserva|salsa|pimentón|pimenton
+cebolla|Cebolla|ver|0|g||cebolla|^cebolla|verdeo|frit|deshidrat|polvo|aro|sabor|sopa|congel|crema|snack|morada|escabeche|galle|queso
+zanahoria|Zanahoria|ver|0|g||zanahoria|^zanahoria|rallad|jugo|arveja|baby|congel|torta|lata|sopa|limp
+tomate|Tomate|ver|0|g||tomate redondo|^tomate|salsa|pur[eé]|lata|triturad|cubete|extracto|ketchup|seco|cherry|perita en|sopa|pelad|jugo|sabor|tetra
+lechuga|Lechuga|ver|1|u|350|lechuga|^lechuga|snack|crema|bandeja|mix|ensalad
+rucula|Rúcula|ver|1|atado|120|rucula|^r[uú]cula|pizza|sorrent|queso|pesto
+espinaca|Espinaca|ver|1|atado|450|espinaca|^espinaca|congel|raviol|tarta|canel|fideo|pasta|sorrent|empan|medall|crema|bocad
 acelga|Akusay|ver|1|u|900|akusay|(akusay|col china|hakusay)|x{99}
-brocoli|Brócoli|ver|1|u|600|brocoli|br[oó]coli|medall|sopa|tarta|croq|arroz
-pepino|Pepino|ver|0|g||pepino|pepino|frasco|vinag|pepinillo|crema|tonic|jab|m[aá]scar|gin
+brocoli|Brócoli|ver|1|u|600|brocoli|^br[oó]coli|medall|sopa|tarta|croq|arroz|congel
+pepino|Pepino|ver|0|g||pepino|^pepino|frasco|vinag|pepinillo|crema|tonic|jab|m[aá]scar|gin|gherkin|develey|agridul
 esparragos|Espárragos|ver|1|atado|300|esparragos|esp[aá]rrag|lata|frasco|sopa|conserva
-remolacha|Remolacha|ver|0|g||remolacha|remolacha|lata|rallad|jugo|cubet|tetra|conserva
-palta|Palta|ver|0|g|200|palta|palta|aceite|guacamole|crema|shampoo|sabor|jab|frasco
-banana|Banana|ver|0|g||banana|banana|yog|licuad|chip|galle|sabor|postre|leche|ni[ñn]|helad|deshid|caramel|tort|barra
-manzana|Manzana|ver|0|g||manzana roja|manzana|jugo|sidra|pur[eé]|galle|sabor|agua|vinagre|t[eé] |barra|gaseosa|yog|deshid|tarta|compot|torta
-naranja|Naranja|ver|0|g||naranja jugo x kg|naranja|gaseosa|jugo en|mermel|agua|galle|sabor|polvo|jab|torta|vita|licor|aperit|fanta|exprimid|cepita|dulce|barra|amarg
-mandarina|Mandarina|ver|0|g||mandarina|mandarina|jugo|gaseosa|agua|sabor|jab|gelat
-pera|Pera|ver|0|g||pera williams|\bpera\b|jugo|lata|almibar|sidra|agua|jab|sabor|gaseosa|deshid
-durazno|Durazno|ver|0|g||durazno|durazno|lata|almibar|jugo|yog|mermel|sabor|agua|mitad|frisbee|gelat|deshid|barra|licor
-frutillas|Frutillas|ver|500|g||frutillas|frutilla|yog|mermel|congel|jugo|galle|sabor|gelat|leche|postre|helad|chicle|alfaj|salsa|jab|choco
-kiwi|Kiwi|ver|0|g||kiwi|kiwi|jugo|sabor|yog|mermel|agua|jab|zapat
-ciruela|Ciruela|ver|0|g||ciruela|ciruela|pasa|seca|mermel|desec|lata|carozo|dulce|yog
-mango|Mango|ver|0|g|400|mango|mango|jugo|agua|t[eé] |congel|sabor|cuchil|yog|sart|gaseosa|salsa|polvo
-melon|Melón|ver|0|g|1500|melon|mel[oó]n|jugo|sabor|agua|chicle|vodka|caramel|licor|jab
-pomelo|Pomelo|ver|0|g||pomelo|pomelo|gaseosa|jugo|agua|sabor|t[oó]nica|soda|jab|levite|paso|schwep|polvo
+remolacha|Remolacha|ver|0|g||remolacha|^remolacha|lata|rallad|jugo|cubet|tetra|conserva
+palta|Palta|ver|0|g|200|palta|^palta|aceite|guacamole|crema|shampoo|sabor|jab|frasco
+banana|Banana|ver|0|g||banana|^banana|yog|licuad|chip|galle|sabor|postre|leche|ni[ñn]|helad|deshid|caramel|tort|barra
+manzana|Manzana|ver|0|g||manzana roja|^manzana|jugo|sidra|pur[eé]|galle|sabor|agua|vinagre|t[eé] |barra|gaseosa|yog|deshid|tarta|compot|torta
+naranja|Naranja|ver|0|g||naranja jugo x kg|^naranja|gaseosa|jugo en|mermel|agua|galle|sabor|polvo|jab|torta|vita|licor|aperit|fanta|exprimid|cepita|dulce|barra|amarg
+mandarina|Mandarina|ver|0|g||mandarina|^mandarina|jugo|gaseosa|agua|sabor|jab|gelat
+pera|Pera|ver|0|g||pera x kg|^pera|jugo|lata|almibar|sidra|agua|jab|sabor|gaseosa|deshid
+durazno|Durazno|ver|0|g||durazno|^durazno|lata|almibar|jugo|yog|mermel|sabor|agua|mitad|frisbee|gelat|deshid|barra|licor
+frutillas|Frutillas|ver|500|g||frutillas|frutilla|yog|mermel|congel|jugo|galle|sabor|gelat|leche|postre|helad|chicle|alfaj|salsa|jab|choco|green life
+kiwi|Kiwi|ver|0|g||kiwi|^kiwi|jugo|sabor|yog|mermel|agua|jab|zapat
+ciruela|Ciruela|ver|0|g||ciruela|^ciruela|pasa|seca|mermel|desec|lata|carozo|dulce|yog
+mango|Mango|ver|0|g|400|mango|^mango|jugo|agua|t[eé] |congel|sabor|cuchil|yog|sart|gaseosa|salsa|polvo|madera|uni[oó]n|repuesto|de 
+melon|Melón|ver|0|g|1500|melon|^mel[oó]n|jugo|sabor|agua|chicle|vodka|caramel|licor|jab
+pomelo|Pomelo|ver|0|g||pomelo|^pomelo|gaseosa|jugo|agua|sabor|t[oó]nica|soda|jab|levite|paso|schwep|polvo
 higos|Higos|ver|0|g||higo|higo|almibar|desec|seco|mermel|dulce|jab
-cerezas|Cerezas|ver|0|g||cerezas|cereza|almibar|marrasq|mermel|yog|frasco|sabor|licor|jugo|choco|jab
-limon|Limón|ver|0|g||limon|lim[oó]n|gaseosa|jugo|agua|sabor|jab|galle|deterg|lava|polvo|aceite|t[eé] |condim|licor|helad|torta|minerva|limpia|desodor|soda|pimienta|caramel|snack|aroma|sal
+cerezas|Cerezas|ver|0|g||cerezas|^cereza|almibar|marrasq|mermel|yog|frasco|sabor|licor|jugo|choco|jab|compota
+limon|Limón|ver|0|g||limon|^lim[oó]n|gaseosa|jugo|agua|sabor|jab|galle|deterg|lava|polvo|aceite|t[eé] |condim|licor|helad|torta|minerva|limpia|desodor|soda|pimienta|caramel|snack|aroma|sal
 panm|Pan de masa madre|pan|500|g||pan masa madre|masa madre|galle|grisin|pizza|tosta|prepiz
 pani|Pan integral en rodajas|pan|400|g||pan lactal integral|pan.*integral|galle|hambur|rallad|arabe|[aá]rabe|tosta|grisin|pancho|fig|pita
 panb|Pan de molde blanco|pan|400|g||pan lactal blanco|pan.*(lactal|molde|blanco)|integral|hambur|pancho|rallad|salvado|galle|arabe|semilla|multi
@@ -115,7 +115,7 @@ panf|Pan francés|pan|0|g||pan frances|pan.*(franc[eé]s|mi[ñn]on|flauta|baguet
 pana|Pan árabe integral|pan|300|g||pan arabe integral|([aá]rabe|pita)|galle|tosta|snack|grisin
 pansg|Pan sin gluten|pan|250|g||pan lactal sin tacc|pan.*(tacc|gluten)|rallad|galle|tosta|premez|snack|budin|pan dulce|prepiz|pizza|hambur
 tortillat|Tortillas de trigo|pan|300|g||tortillas de trigo rapiditas|(rapidita|tortilla)|papa|nacho|ma[ií]z|snack|chip|huevo
-tortillam|Tortillas de maíz|pan|300|g||tortillas de maiz|tortilla.*ma[ií]z|nacho|snack|chip|papa
+tortillam|Tortillas de maíz|pan|300|g||tortillas maiz|tortilla.*ma[ií]z|nacho|snack|chip|papa
 galletasa|Galletas de arroz|alm|150|g||galletas de arroz|(gallet|tostad|tortit).*arroz|arroz.*gallet|dulce|choco|yog|alfaj|queso|jam[oó]n
 chipa|Chipá|con|300|g||chipa|chip[aá]|chips|x{99}
 medialuna|Medialunas|pan|6|u||medialunas manteca|medialuna|rellen|congel|jam[oó]n
@@ -123,10 +123,10 @@ tapasemp|Tapas de empanada|lac|12|u||tapas empanadas horno|(tapa|disco).*empanad
 tapatarta|Tapa de tarta|lac|2|u||tapa pascualina|(pascualina|tapa.*tarta)|choc|dulce
 prepizza|Prepizza|pan|1|u|300|prepizza|prepizza|queso|muzz|x 6|tacc
 aceite|Aceite de oliva|alm|500|ml||aceite de oliva extra virgen 500 ml|oliva|atun|girasol|jab|aerosol|spray|aceituna|mezcla|crema|sard|caballa|mayones|shampoo
-almendras|Almendras|die|100|g||almendras|almendra|choco|bebida|leche|turr|galle|barra|harina|jab|crema|mix|tableta|aceite|helad|alfaj|pan dulce|garrap|bomb
-nueces|Nueces|die|100|g||nueces peladas|nuez|nueces|choco|moscada|galle|barra|mix|turr|cascara|pan dulce|helad|budin|crema
-pistachos|Pistachos|die|100|g||pistachos|pistacho|choco|helad|crema|turr|alfaj|galle|pasta|bomb|untab|tableta|pan dulce|dubai
-caju|Castañas de cajú|die|100|g||castañas de caju|(caj[uú]|casta[ñn])|choco|mix|barra|bebida|leche|para
+almendras|Almendras|die|100|g||almendras|^almendra|choco|bebida|leche|turr|galle|barra|harina|jab|crema|mix|tableta|aceite|helad|alfaj|pan dulce|garrap|bomb
+nueces|Nueces|die|100|g||nuez mariposa|^nue[zc]|nueces|choco|moscada|galle|barra|mix|turr|cascara|pan dulce|helad|budin|crema
+pistachos|Pistachos|die|100|g||pistachos|^pistacho|choco|helad|crema|turr|alfaj|galle|pasta|bomb|untab|tableta|pan dulce|dubai
+caju|Castañas de cajú|die|100|g||castañas de caju|^casta[ñn]a|choco|mix|barra|bebida|leche|para
 girasol|Semillas de girasol|die|200|g||semillas de girasol peladas|(semilla).*girasol|girasol.*semilla|p[aá]jaro|aceite|galle|pan
 tahini|Tahini|die|250|g||tahini|(tahin|pasta de s[eé]samo)|x{99}
 mani|Mantequilla de maní|die|350|g||mantequilla de mani|(mantequilla|pasta|crema).*man[ií]|choco|barra|galle|alfaj|bomb

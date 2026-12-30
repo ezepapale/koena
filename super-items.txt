@@ -1,3 +1,4 @@
+# reglas 2026-12-30T16:20:00Z (al cambiar esta fecha se vuelven a consultar todos los productos)
 # id|nombre|góndola|envase en g, ml o unidades (0 = suelto por kilo)|unidad|gramos por unidad si se vende suelto por unidad|búsqueda|incluye|excluye
 pechuga|Pechuga o suprema de pollo|car|0|g||suprema de pollo|(pechuga|suprema)|milanes|rebozad|crocant|rellen|cocid|fiambre|perro|gato|deshidrat|pat[eé]|medall|horne|pavo|ahumad
 muslo|Pata y muslo de pollo|car|0|g||pata muslo pollo|(muslo|pata)|rebozad|cerdo|perro|gato|marinad|adobad|deshues
@@ -126,13 +127,13 @@ aceite|Aceite de oliva|alm|500|ml||aceite de oliva extra virgen 500 ml|oliva|atu
 almendras|Almendras|die|100|g||almendras|^almendra|choco|bebida|leche|turr|galle|barra|harina|jab|crema|mix|tableta|aceite|helad|alfaj|pan dulce|garrap|bomb
 nueces|Nueces|die|100|g||nuez mariposa|^nue[zc]|nueces|choco|moscada|galle|barra|mix|turr|cascara|pan dulce|helad|budin|crema
 pistachos|Pistachos|die|100|g||pistachos|^pistacho|choco|helad|crema|turr|alfaj|galle|pasta|bomb|untab|tableta|pan dulce|dubai
-caju|Castañas de cajú|die|100|g||castañas de caju|^casta[ñn]a|choco|mix|barra|bebida|leche|para
+caju|Castañas de cajú|die|100|g||castañas de caju|^casta[ñn]a|choco|mix|barra|bebida|leche|para|harina
 girasol|Semillas de girasol|die|200|g||semillas de girasol peladas|(semilla).*girasol|girasol.*semilla|p[aá]jaro|aceite|galle|pan
-tahini|Tahini|die|250|g||tahini|(tahin|pasta de s[eé]samo)|x{99}
+tahini|Tahini|die|250|g||tahina|(tahin|pasta de s[eé]samo)|x{99}
 mani|Mantequilla de maní|die|350|g||mantequilla de mani|(mantequilla|pasta|crema).*man[ií]|choco|barra|galle|alfaj|bomb
 mermelada|Mermelada|alm|400|g||mermelada|mermelada|galle|barra|tarta
 miel|Miel|alm|500|g||miel pura|\bmiel\b|galle|jab|shampoo|cereal|barra|caramel|yog|mostaza|sabor|t[eé] |granola|avena|crema|turr
-whey|Proteína de suero (whey)|die|900|g||whey protein|(whey|prote[ií]na).*(polvo|whey|isolat|suero|kg|gr|g\b)|whey|barra|yog|bebida|pudding|galle|soja|vegetal|vegan|arveja|leche
+whey|Proteína de suero (whey)|die|900|g||whey protein|(whey|prote[ií]na).*(polvo|whey|isolat|suero|kg|gr|g\b)|barra|yog|bebida|pudding|galle|soja|vegetal|vegan|arveja|leche
 protveg|Proteína vegetal en polvo|die|500|g||proteina vegetal polvo|prote[ií]na.*(veg|arveja|soja)|barra|texturiz|bebida|whey|galle
 barrap|Barras de proteína|die|1|u||barra de proteina|barr.*prote[ií]n|pack|caja|x 12
 tofu|Tofu|die|300|g||tofu|tofu|sabor|ahumad|salsa

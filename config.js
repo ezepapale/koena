@@ -1,1 +1,1 @@
-window.KN_CFG={url:'https://cfzfbxhihpeusgicihso.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmemZieGhpaHBldXNnaWNpaHNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDcwMTcsImV4cCI6MjExNDEyMzAxN30.y9WXdBh8aMFPU76C4BB9_EesfzwWhbGgyhgYAfUltLE',v:'11'};
+window.KN_CFG={url:'https://cfzfbxhihpeusgicihso.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmemZieGhpaHBldXNnaWNpaHNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDcwMTcsImV4cCI6MjExNDEyMzAxN30.y9WXdBh8aMFPU76C4BB9_EesfzwWhbGgyhgYAfUltLE',v:'12'};

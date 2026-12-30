@@ -127,3 +127,9 @@
 /* identidad KOENA */
 .rz h1,.rz h2,.rz h3,.rz .card>h3,.rz .card .row h3{font-family:Georgia,Gelasio,serif;font-weight:400;font-stretch:100%;letter-spacing:-.04em;line-height:1.08}.rz h1{font-size:40px}.rz h2{font-size:28px}.rz h3,.rz .card>h3,.rz .card .row h3{font-size:24px}.rz .vd h1{font-size:32px}
 .rz .btn{border-radius:30px;font-weight:700;font-stretch:100%}.rz .chip{font-weight:400;color:var(--soft2)}.rz .st b,.rz .mac b{font:400 28px/1.1 Georgia,Gelasio,serif;font-variant-numeric:lining-nums;letter-spacing:-.04em}.rz .ml strong,.rz strong{font-weight:700}
+
+.rz .kd{display:flex;gap:3px;height:34px;margin-top:4px}.rz .kd i{display:block;min-width:0;background:var(--up);border-radius:5px}.rz .kd>i:first-child{border-radius:12px 5px 5px 12px}.rz .kd>i:last-child{border-radius:5px 12px 12px 5px}.rz .kd>i:only-child{border-radius:12px}.rz .kd .c{background:var(--lima)}.rz .kd .g{background:var(--edge2)}.rz .kd .p{background:var(--bad)}.rz .kd .l{background:none;box-shadow:inset 0 0 0 1.5px var(--edge)}
+.rz .kl{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--soft)}.rz .kl b{font-weight:700;color:var(--ink);font-variant-numeric:lining-nums}.rz .kl+p{margin-top:8px}
+.rz .td .s{margin-top:12px}.rz .td .s b{color:var(--ink)}.rz .td .seg button{min-height:46px}
+.rz .kc{margin:0}.rz .kc>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.rz .kc>div:first-child{border-top:0}.rz .kc dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}.rz .kc .t{border-top:2px solid var(--ink);font-weight:700}
+.rz .kb{display:grid;gap:16px}.rz .kb>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px}.rz .kb>div>.kd{grid-column:1/-1;height:26px}.rz .kb .t{border-top:1px solid var(--line);padding-top:12px}.rz .kb b{font-variant-numeric:lining-nums}

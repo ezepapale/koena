@@ -509,7 +509,10 @@ const kcTr=(tr,kg)=>tr?tr.kc??Math.max(0,((SP[tr.s]?.[1]||5)-1)*[.8,1,1.2][(tr.i
 const gated=p=>num(p.age)<18||p.flags.includes('tca')||(!p.pro&&['ren','emb'].some(x=>p.flags.includes(x)));
 function target(d,rest){const p=S.p,kg=kgNow(),cm=num(p.cm),tr=rest?null:train(d),bmi=kg/(cm/100)**2;
  const bmr=10*kg+6.25*cm-5*num(p.age)+(p.sex=='m'?5:-161),xt=rest?null:extra(d),ex=kcTr(tr,kg)+kcTr(xt,kg),tdee=(bmr*num(p.act))*(1+(p.adj||0))+ex;
- if(p.pro){const m=p.pro[tr?'ent':'des'];return{k:m.k,p:m.p,c:m.c,f:m.f,fi:Math.round(m.k/1000*14),w:p.pro.agua||2000,bmr,tdee,ex,tr,xt,kg,goal:p.goal,ea:0,pro:1}}
+ if(p.pro){let m=p.pro[tr?'ent':'des'];
+  // actividad elegida fuera del plan: suma lo que gasta, entre el día de descanso y el de entrenamiento que aprobó su nutricionista
+  if(tr?.ac){const E=p.pro.ent,R=p.pro.des,q=E.k>R.k?cl(tr.kc/(E.k-R.k),0,1):1,z=v=>r5(R[v]+(E[v]-R[v])*q);m={p:z('p'),c:z('c'),f:z('f')};m.k=m.p*4+m.c*4+m.f*9}
+  return{k:m.k,p:m.p,c:m.c,f:m.f,fi:Math.round(m.k/1000*14),w:p.pro.agua||2000,bmr,tdee,ex,tr,xt,kg,goal:p.goal,ea:0,pro:1}}
  let goal=p.goal,k=tdee;if(goal=='perder'&&bmi<20)goal='mantener';
  if(goal=='perder')k-=Math.min(550,tdee*(tr?.17:.2));if(goal=='ganar')k+=Math.min(350,tdee*.1);
  if(goal=='perder')k=Math.max(k,bmr);
@@ -874,7 +877,7 @@ mas1(){if(S.tab!='diario'||!visible())S.d=today();A.suma()},
 supn(v){supCambia(+v,S.p.sup?.v)},supv(v){supCambia(S.p.sup?.n||7,v)},supok(v){const u=supP(),ok={...u.ok};ok[v]?delete ok[v]:ok[v]=1;setP({...S.p,sup:{...u,ok}})},supp(v){sheet(...SUPER.ficha(v))},supnew(){const a=S.p.sup;setP({...S.p,sup:supArma(a?.n||7,a?.v||'sim')});scrollTo(0,0);toast('Lista rehecha desde hoy',()=>setP({...S.p,sup:a}))},
 async supsh(){const u=supP(),t=SUPER.texto(SUPER.lista(u),u.ok||{},supRango(u));try{if(navigator.share)return await navigator.share({title:'Lista del super',text:t})}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Lista copiada: pegala en WhatsApp')}catch{sheet('Lista del super',`<textarea rows="14" readonly aria-label="Lista">${h(t)}</textarea>`)}},
 tdia(v){const d=S.d,on=v=='1',o=day(d).tr,t=train(d);if(on==!!t)return;if(!on){if(HOST()?.noEntreno?.(d))return;HOST()?.descansa(d,1);if(train(d))saveDay(d,{tr:{off:true}});else draw();fija();draw();toast(d==today()?'Hoy descansás: acomodé las comidas':'Mañana descansás: acomodé las comidas');return}
- if(o?.off)saveDay(d,{tr:o.s?{off:false}:null});HOST()?.descansa(d,0);if(!train(d))return HOST()?.elegir?HOST().elegir(d):A.tr();fija();draw();toast('Sumé el entrenamiento y sus comidas')},
+ if(HOST()?.si?.(d))return;if(o?.off)saveDay(d,{tr:o.s?{off:false}:null});HOST()?.descansa(d,0);if(!train(d))return HOST()?.elegir?HOST().elegir(d):A.tr();fija();draw();toast('Sumé el entrenamiento y sus comidas')},
 tr(){const t=train(S.d);sheet('Entrenamiento, '+lblD(S.d).toLowerCase(),`<label>Actividad<select id="t-s"><option value="">Descanso</option>${Object.entries(SP).map(([k,v])=>`<option value="${k}" ${t?.s==k?'selected':''}>${v[0]}</option>`).join('')}</select></label><div class="g2"><label>Minutos<input id="t-m" inputmode="numeric" value="${t?.m||60}"></label><label>Hora<input id="t-t" type="time" value="${t?.t||'12:00'}"></label></div><label>Intensidad<select id="t-i">${[[1,'Suave'],[2,'Media'],[3,'Fuerte']].map(([v,l])=>`<option value="${v}" ${(t?.i||2)==v?'selected':''}>${l}</option>`).join('')}</select></label><p class="s">Cambia solo este día y recalcula lo que gastaste.</p><button class="btn" data-n="trg">Guardar</button>`)},
 trg(){const s=$('#t-s').value,m=num($('#t-m').value),t=$('#t-t').value,i=num($('#t-i').value);if(s&&!(m>=5&&m<=480&&t))return toast('Poné la hora y entre 5 y 480 minutos.');const d=S.d;dlg.close();S.days[d]&&delete S.days[d].gs;saveDay(d,{tr:s?{off:false,s,m,t,i}:{off:true}});toast('Entrenamiento guardado')},
 ver(v){if(S.tab!='hoy')return;S.ver=+v;S.j=0;S.otras=0;draw();$('.prox')?.scrollIntoView({block:'center',behavior:'smooth'})},lug(v){S.lug=v;S.otras=1;S.j=0;draw()},elijo(){const m=S.sl[S.j],t=S.tg;if(!m)return;const o=plan(t.d,t.s);S.otras=0;S.j=0;setPl(t.d,t.s.n,m);toast('Elegido: '+m.n,()=>setPl(t.d,t.s.n,o))},
